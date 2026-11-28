@@ -385,11 +385,19 @@ function enhanceEducationalLayouts(container) {
     const table = document.createElement('table');
     table.className = 'notes-table educational-structured-table';
 
+    const isShortBadge = cards.every(c => {
+      const b = c.querySelector('.step-badge');
+      return !b || b.textContent.trim().length <= 3;
+    });
+
+    const th1Style = isShortBadge ? 'width: 60px; min-width: 50px; text-align: center;' : 'width: 15%; min-width: 90px;';
+    const th2Style = isShortBadge ? 'width: 28%; min-width: 180px;' : 'width: 30%; min-width: 160px;';
+
     const thead = document.createElement('thead');
     thead.innerHTML = `
       <tr>
-        <th style="width: 15%; min-width: 90px;">${th1}</th>
-        <th style="width: 30%; min-width: 160px;">${th2}</th>
+        <th style="${th1Style}">${th1}</th>
+        <th style="${th2Style}">${th2}</th>
         <th>${th3}</th>
       </tr>
     `;

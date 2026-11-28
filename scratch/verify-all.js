@@ -170,12 +170,47 @@ data.class9.computerScience.forEach(ch => {
   console.log(`  [Ch ${ch.chapterNumber}] ${ch.title}`);
 });
 
+console.log('\n=== CLASS 10 CHAPTER 1 AUDIT ===');
+const ch10ch1 = data.class10.computerScience.find(c => c.chapterNumber === 1);
+console.log('ID:', ch10ch1.id);
+console.log('Title:', ch10ch1.title);
+console.log('Summary:', ch10ch1.summary);
+console.log('Total Topics:', ch10ch1.topics.length);
+ch10ch1.topics.forEach((t, i) => {
+  console.log(`  [${i + 1}] ${t.title}`);
+});
+
+console.log('\n=== CLASS 10 CH 1 IMAGE REFERENCES AUDIT ===');
+const foundImgsCh10Ch1 = [];
+ch10ch1.topics.forEach(t => {
+  let m;
+  const regex = /src="([^"]+)"/g;
+  while ((m = regex.exec(t.content)) !== null) {
+    foundImgsCh10Ch1.push(m[1]);
+  }
+});
+console.log(`Found ${foundImgsCh10Ch1.length} image references in Class 10 Chapter 1:`);
+let allCh10Ch1ImgsExist = true;
+foundImgsCh10Ch1.forEach((src, idx) => {
+  const fullPath = path.join(__dirname, '..', src);
+  const exists = fs.existsSync(fullPath);
+  if (!exists) allCh10Ch1ImgsExist = false;
+  console.log(`  (${idx + 1}) ${src} -> Exists on disk: ${exists}`);
+});
+console.log('All Class 10 Chapter 1 images exist on disk:', allCh10Ch1ImgsExist);
+
+console.log('\n=== CLASS 10 CHAPTERS AUDIT ===');
+console.log('Class 10 Total Chapters:', data.class10.computerScience.length);
+data.class10.computerScience.forEach(ch => {
+  console.log(`  [Ch ${ch.chapterNumber}] ${ch.title}`);
+});
+
 console.log('\n=== INTEGRITY CHECKS ===');
 console.log('Class 6 chapters preserved (18):', counts.class6 === 18);
 console.log('Class 7 chapters preserved (22):', counts.class7 === 22);
 console.log('Class 8 chapters preserved (17):', counts.class8 === 17);
 console.log('Class 9 chapters updated (15):', counts.class9 === 15);
-console.log('Class 10 chapters preserved (6):', counts.class10 === 6);
+console.log('Class 10 chapters updated (5):', counts.class10 === 5);
 console.log('Total chapters across all classes:', Object.values(counts).reduce((a, b) => a + b, 0));
 
 
