@@ -87,60 +87,67 @@ function initMobileNav() {
 /* --------------------------------------------------------------------------
    3. SPA Client-Side Router
    -------------------------------------------------------------------------- */
-function handleRoute() {
-  const hash = window.location.hash || '#home';
-  const [route, queryString] = hash.split('?');
+let pdfScrollHandler = null;
 
-  // Hide all SPA views
-  const views = document.querySelectorAll('.spa-view');
-  views.forEach(v => v.classList.remove('active-view'));
-
-  // Highlight Nav Links
+function setActiveNavLink(targetHash) {
   const navLinks = document.querySelectorAll('.nav-link');
   navLinks.forEach(link => {
-    const linkHash = link.getAttribute('href');
-    if (linkHash === route || (route === '#home' && linkHash === '#home')) {
+    if (link.getAttribute('href') === targetHash) {
       link.classList.add('active');
     } else {
       link.classList.remove('active');
     }
   });
+}
+
+function handleRoute() {
+  const hash = window.location.hash || '#home';
+  const [route, queryString] = hash.split('?');
+
+  // Clean up previous PDF reader scroll sync if leaving reader
+  if (pdfScrollHandler) {
+    window.removeEventListener('scroll', pdfScrollHandler);
+    pdfScrollHandler = null;
+  }
+
+  // Hide all SPA views
+  const views = document.querySelectorAll('.spa-view');
+  views.forEach(v => v.classList.remove('active-view'));
+
+  setActiveNavLink(route === '' ? '#home' : route);
 
   // Scroll to top on view change
   window.scrollTo({ top: 0, behavior: 'instant' });
 
-  // Toggle background image for non-home pages
+  // Scoped body classes: Home stays 100% untouched; Class & Reader get clean PDF workspace
   if (route === '#home' || route === '') {
-    document.body.classList.remove('has-page-bg');
+    document.body.classList.remove('has-page-bg', 'is-class-view', 'is-reader-view', 'is-reader-fullscreen');
+    document.title = 'Study with Ankit | Computer Science Notes Library (Class 6 - 10)';
     showView('view-home');
-  } else {
+  } else if (route === '#class-6' || route === '#class-7' || route === '#class-8' || route === '#class-9' || route === '#class-10') {
+    document.body.classList.remove('has-page-bg', 'is-reader-view', 'is-reader-fullscreen');
+    document.body.classList.add('is-class-view');
+    const classNum = route.replace('#class-', '');
+    document.title = `Class ${classNum} Computer Science | Study with Ankit`;
+    showView(`view-class-${classNum}`);
+    renderClassChapters(`class${classNum}`, `class-${classNum}-container`);
+  } else if (route === '#about') {
+    document.body.classList.remove('is-class-view', 'is-reader-view', 'is-reader-fullscreen');
     document.body.classList.add('has-page-bg');
-    if (route === '#class-6') {
-      showView('view-class-6');
-      renderClassChapters('class6', 'class-6-container');
-    } else if (route === '#class-7') {
-      showView('view-class-7');
-      renderClassChapters('class7', 'class-7-container');
-    } else if (route === '#class-8') {
-      showView('view-class-8');
-      renderClassChapters('class8', 'class-8-container');
-    } else if (route === '#class-9') {
-      showView('view-class-9');
-      renderClassChapters('class9', 'class-9-container');
-    } else if (route === '#class-10') {
-      showView('view-class-10');
-      renderClassChapters('class10', 'class-10-container');
-    } else if (route === '#about') {
-      showView('view-about');
-    } else if (route === '#notes') {
-      showView('view-notes');
-      const params = new URLSearchParams(queryString);
-      const noteId = params.get('id');
-      renderNotesReader(noteId);
-    } else {
-      document.body.classList.remove('has-page-bg');
-      showView('view-home');
-    }
+    document.title = 'About | Study with Ankit';
+    showView('view-about');
+  } else if (route === '#notes') {
+    document.body.classList.remove('has-page-bg', 'is-class-view');
+    document.body.classList.add('is-reader-view');
+    showView('view-notes');
+    const params = new URLSearchParams(queryString);
+    const noteId = params.get('id');
+    const topicIdx = params.has('topic') ? parseInt(params.get('topic'), 10) : null;
+    renderNotesReader(noteId, Number.isNaN(topicIdx) ? null : topicIdx);
+  } else {
+    document.body.classList.remove('has-page-bg', 'is-class-view', 'is-reader-view', 'is-reader-fullscreen');
+    document.title = 'Study with Ankit | Computer Science Notes Library (Class 6 - 10)';
+    showView('view-home');
   }
 }
 
@@ -150,86 +157,252 @@ function showView(viewId) {
 }
 
 /* --------------------------------------------------------------------------
-   4. Class Chapters Listing Renderer
+   4. Class Chapters Listing Renderer (Clean Academic Interface)
    -------------------------------------------------------------------------- */
 function renderClassChapters(classKey, containerId) {
   const container = document.getElementById(containerId);
   if (!container || !notesData[classKey]) return;
 
+  const className = classKey === 'class6' ? 'Class 6' : classKey === 'class7' ? 'Class 7' : classKey === 'class8' ? 'Class 8' : classKey === 'class9' ? 'Class 9' : 'Class 10';
   const chapters = notesData[classKey].computerScience || [];
   let html = '';
 
   if (chapters.length === 0) {
     html = `
-      <div style="background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius-lg); padding: 3.5rem 1.5rem; text-align: center; color: var(--text-muted); box-shadow: var(--card-shadow);">
-        <div style="font-size: 2.75rem; margin-bottom: 0.5rem;">📚</div>
-        <p style="font-size: 1.15rem; font-weight: 800; color: var(--text);">Notes for this class will be added soon.</p>
-        <p style="font-size: 0.92rem; margin-top: 0.4rem;">Check back later or explore Class 8 for full 17 chapters with solved exercises.</p>
+      <div style="background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius-lg); padding: 3.5rem 1.5rem; text-align: center; color: var(--text-muted);">
+        <p style="font-size: 1.15rem; font-weight: 700; color: var(--text);">Notes for this class will be added soon.</p>
+        <p style="font-size: 0.92rem; margin-top: 0.4rem;">Check back later or explore Class 8 for full chapters with solved exercises.</p>
         <a href="#class-8" class="hero-btn primary-hero-btn" style="margin-top: 1.25rem; display: inline-flex;">Explore Class 8 Notes &rarr;</a>
       </div>
     `;
   } else {
-    html = `<div class="chapters-grid">`;
+    const docIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+    const bookIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
+    const searchIcon = `<svg class="class-filter-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
+
+    html += `
+      <div class="class-academic-toolbar">
+        <div class="class-meta-pills">
+          <span class="class-meta-pill">${bookIcon} ${className} &bull; Computer Science</span>
+          <span class="class-meta-pill class-meta-count">${chapters.length} Chapters</span>
+        </div>
+        <div class="class-filter-wrap">
+          ${searchIcon}
+          <input type="text" class="class-filter-input" placeholder="Filter ${className} chapters..." aria-label="Filter ${className} chapters" oninput="filterClassChapters(this)">
+        </div>
+      </div>
+      <div class="chapters-grid">
+    `;
+
     chapters.forEach(chapter => {
       const dateFormatted = formatDate(chapter.updated);
       const estReadTime = calculateReadTime(chapter);
-      
+      const searchText = `chapter ${chapter.chapterNumber} ${chapter.title} ${chapter.summary || ''}`.toLowerCase().replace(/"/g, '&quot;');
+
       html += `
-        <a href="#notes?id=${chapter.id}" class="chapter-card">
+        <a href="#notes?id=${chapter.id}" class="chapter-card" data-filter-text="${searchText}">
           <div>
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
-              <span class="chapter-num">Chapter ${chapter.chapterNumber}</span>
-              <span class="reading-time-tag">⏱️ ${estReadTime} min read</span>
+            <div class="chapter-card-top">
+              <span class="chapter-num-badge">${docIcon} Chapter ${chapter.chapterNumber}</span>
+              <span class="reading-time-tag">${estReadTime} min read</span>
             </div>
             <h3 class="chapter-title">${chapter.title}</h3>
-            <p class="class-card-desc">${chapter.summary || 'Click to read comprehensive chapter notes.'}</p>
+            <p class="class-card-desc">${chapter.summary || 'Open chapter textbook document and exercise solutions.'}</p>
           </div>
           <div class="chapter-card-footer">
             <span class="chapter-date">Updated: ${dateFormatted}</span>
-            <span class="chapter-read-btn">Read Notes &rarr;</span>
+            <span class="chapter-read-btn">Open Document &rarr;</span>
           </div>
         </a>
       `;
     });
+
     html += `</div>`;
   }
 
   container.innerHTML = html;
 }
 
+function filterClassChapters(input) {
+  const q = (input.value || '').trim().toLowerCase();
+  const grid = input.closest('.class-academic-toolbar').nextElementSibling;
+  if (!grid) return;
+  const cards = grid.querySelectorAll('.chapter-card');
+  cards.forEach(card => {
+    const hay = card.getAttribute('data-filter-text') || '';
+    card.style.display = (!q || hay.includes(q)) ? '' : 'none';
+  });
+}
+
 /* --------------------------------------------------------------------------
-   5. Dynamic Notes Reader Engine
+   5. PDF-Style Dynamic Notes Reader Engine
    -------------------------------------------------------------------------- */
-function renderNotesReader(noteId) {
+const pdfReaderState = {
+  zoom: 1,
+  fitWidth: false,
+  currentPage: 1,
+  totalPages: 1,
+  topicSlugs: [],
+  sidebarCollapsed: window.innerWidth <= 1024
+};
+
+function renderNotesReader(noteId, targetTopicIdx = null) {
   const readerArea = document.getElementById('notes-reader-area');
   if (!readerArea) return;
 
   if (!noteId) {
-    readerArea.innerHTML = `<div class="callout callout-remember"><h3>Note Not Found</h3><p>No note ID specified in URL.</p></div>`;
+    readerArea.innerHTML = `<div class="pdf-stage"><div class="pdf-doc-page"><div class="callout callout-remember"><h3>Note Not Found</h3><p>No note ID specified in URL.</p></div></div></div>`;
     return;
   }
 
   const found = findChapterById(noteId);
   if (!found) {
     readerArea.innerHTML = `
-      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.75rem; text-align: center;">
-        <h2>Note Not Found</h2>
-        <p style="margin: 1rem 0; color: var(--text-muted);">The requested chapter notes (ID: "${noteId}") could not be located.</p>
-        <a href="#home" class="hero-btn primary-hero-btn" style="display: inline-flex;">&larr; Return to Home</a>
+      <div class="pdf-stage">
+        <div class="pdf-doc-page" style="text-align: center;">
+          <h2>Note Not Found</h2>
+          <p style="margin: 1rem 0; color: var(--pdf-muted);">The requested chapter notes (ID: "${escapeHtml(noteId)}") could not be located.</p>
+          <a href="#home" class="pdf-tb-btn pdf-tb-btn-primary" style="display: inline-flex; padding: 0.5rem 1.25rem; height: auto;">&larr; Return to Home</a>
+        </div>
       </div>
     `;
     return;
   }
 
   const { chapter, classKey, className, allChapters, chapterIndex } = found;
+  const classHash = classKey === 'class6' ? 'class-6' : classKey === 'class7' ? 'class-7' : classKey === 'class8' ? 'class-8' : classKey === 'class9' ? 'class-9' : 'class-10';
+  setActiveNavLink(`#${classHash}`);
 
   // Set Dynamic Page Title
   document.title = `Chapter ${chapter.chapterNumber} - ${chapter.title} | ${className} | Study with Ankit`;
 
-  // Build Breadcrumb
-  const classHash = classKey === 'class6' ? 'class-6' : classKey === 'class7' ? 'class-7' : classKey === 'class8' ? 'class-8' : classKey === 'class9' ? 'class-9' : 'class-10';
   const readTime = calculateReadTime(chapter);
+  const topics = chapter.topics || [];
+  const topicSlugs = topics.map((t, idx) => `topic-${idx + 1}-${slugify(t.title)}`);
 
+  pdfReaderState.topicSlugs = topicSlugs;
+  pdfReaderState.totalPages = Math.max(1, topics.length);
+  pdfReaderState.currentPage = (targetTopicIdx !== null && targetTopicIdx >= 0 && targetTopicIdx < topics.length) ? targetTopicIdx + 1 : 1;
+
+  // Sidebar Icons
+  const chevronIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+  const docSmallIcon = `<svg class="pdf-ch-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+
+  // Build Left Sidebar Chapter & Section Tree
+  let sidebarChaptersHtml = '';
+  allChapters.forEach(ch => {
+    const isActiveCh = ch.id === chapter.id;
+    const chTopics = ch.topics || [];
+    let sectionsHtml = '';
+    chTopics.forEach((tp, idx) => {
+      const slug = `topic-${idx + 1}-${slugify(tp.title)}`;
+      if (isActiveCh) {
+        const isFirstActive = idx === (pdfReaderState.currentPage - 1);
+        sectionsHtml += `
+          <li>
+            <a href="#${slug}" class="pdf-sec-link${isFirstActive ? ' active-section' : ''}" data-page-num="${idx + 1}" onclick="pdfGoToSection(event, ${idx + 1})">
+              ${tp.title}
+            </a>
+          </li>
+        `;
+      } else {
+        sectionsHtml += `
+          <li>
+            <a href="#notes?id=${ch.id}&topic=${idx}" class="pdf-sec-link">
+              ${tp.title}
+            </a>
+          </li>
+        `;
+      }
+    });
+
+    sidebarChaptersHtml += `
+      <div class="pdf-sidebar-chapter${isActiveCh ? ' expanded' : ''}" data-ch-id="${ch.id}">
+        <div class="pdf-ch-row${isActiveCh ? ' active-chapter' : ''}">
+          <button type="button" class="pdf-ch-toggle" aria-label="Expand Chapter ${ch.chapterNumber}" onclick="toggleSidebarChapter('${ch.id}')">
+            ${chevronIcon}
+          </button>
+          <a href="#notes?id=${ch.id}" class="pdf-ch-link" onclick="closeMobileSidebarIfNeeded()">
+            ${docSmallIcon}
+            <span><strong>Ch. ${ch.chapterNumber}:</strong> ${ch.title}</span>
+          </a>
+        </div>
+        ${chTopics.length > 0 ? `<ul class="pdf-ch-sections">${sectionsHtml}</ul>` : ''}
+      </div>
+    `;
+  });
+
+  const sidebarHtml = `
+    <aside id="pdf-sidebar" class="pdf-sidebar" aria-label="Chapter Navigation">
+      <div class="pdf-sidebar-header">
+        <div class="pdf-sidebar-class-info">
+          <span class="pdf-sidebar-class-label">${className} &bull; Computer Science</span>
+          <div class="pdf-sidebar-subject">Textbook Chapters</div>
+        </div>
+        <button type="button" class="pdf-sidebar-close-btn" title="Collapse Sidebar" aria-label="Collapse Sidebar" onclick="togglePdfSidebar()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+      <div class="pdf-sidebar-scroll">
+        ${sidebarChaptersHtml}
+      </div>
+    </aside>
+    <div id="pdf-sidebar-backdrop" class="pdf-sidebar-backdrop" onclick="togglePdfSidebar()"></div>
+  `;
+
+  // Build PDF Document Toolbar (Section 6)
+  const isFullscreen = document.body.classList.contains('is-reader-fullscreen');
+  const zoomPct = Math.round(pdfReaderState.zoom * 100);
+
+  const toolbarHtml = `
+    <div id="pdf-toolbar" class="pdf-toolbar" role="toolbar" aria-label="Document Reader Controls">
+      <div class="pdf-tb-group">
+        <button type="button" id="pdf-sidebar-btn" class="pdf-tb-btn" title="Toggle Chapters Sidebar" onclick="togglePdfSidebar()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+          <span>Chapters</span>
+        </button>
+        <span class="pdf-tb-doc-label" title="Chapter ${chapter.chapterNumber}: ${escapeHtml(chapter.title)}">${className} &bull; Ch. ${chapter.chapterNumber}</span>
+      </div>
+
+      <div class="pdf-tb-group">
+        <button type="button" id="pdf-prev-page-btn" class="pdf-tb-btn" title="Previous Section / Page" onclick="pdfPrevPage()" ${pdfReaderState.currentPage <= 1 ? 'disabled' : ''}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="pdf-page-indicator">
+          <span class="pdf-tb-hide-mobile">Page</span>
+          <input type="number" id="pdf-page-input" class="pdf-page-input" min="1" max="${pdfReaderState.totalPages}" value="${pdfReaderState.currentPage}" aria-label="Current section page" onchange="pdfJumpFromInput(this)">
+          <span>/ ${pdfReaderState.totalPages}</span>
+        </div>
+        <button type="button" id="pdf-next-page-btn" class="pdf-tb-btn" title="Next Section / Page" onclick="pdfNextPage()" ${pdfReaderState.currentPage >= pdfReaderState.totalPages ? 'disabled' : ''}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="pdf-tb-divider pdf-tb-hide-mobile"></div>
+
+        <button type="button" class="pdf-tb-btn" title="Zoom Out" aria-label="Zoom Out" onclick="pdfZoomOut()">&minus;</button>
+        <span id="pdf-zoom-readout" class="pdf-zoom-readout">${zoomPct}%</span>
+        <button type="button" class="pdf-tb-btn" title="Zoom In" aria-label="Zoom In" onclick="pdfZoomIn()">+</button>
+        <button type="button" id="pdf-fit-width-btn" class="pdf-tb-btn pdf-tb-hide-mobile${pdfReaderState.fitWidth ? ' active-mode' : ''}" title="Fit to Width" onclick="pdfFitWidth()">Fit Width</button>
+        <button type="button" id="pdf-fit-page-btn" class="pdf-tb-btn pdf-tb-hide-mobile${!pdfReaderState.fitWidth && zoomPct === 100 ? ' active-mode' : ''}" title="Fit to Page" onclick="pdfFitPage()">Fit Page</button>
+      </div>
+
+      <div class="pdf-tb-group">
+        <button type="button" class="pdf-tb-btn pdf-tb-hide-mobile" title="Copy Shareable Link" onclick="copyCurrentNoteLink()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Link</span>
+        </button>
+        <button type="button" class="pdf-tb-btn pdf-tb-btn-primary" title="Print or Save as PDF" onclick="window.print()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Print</span>
+        </button>
+        <button type="button" id="pdf-fullscreen-btn" class="pdf-tb-btn" title="Toggle Fullscreen Reading Mode" onclick="togglePdfFullscreen()">
+          ${isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+        </button>
+      </div>
+    </div>
+  `;
+
+  // Build Breadcrumb inside Document
   const breadcrumbHtml = `
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="#home">Home</a>
@@ -242,56 +415,45 @@ function renderNotesReader(noteId) {
     </nav>
   `;
 
-  // Build Header Box
+  // Build Document Header
   const headerHtml = `
-    <header class="notes-header-box">
-      <div class="notes-tag-bar">
-        <span class="notes-class-subject">Computer Science &bull; ${className}</span>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
-          <span class="reading-time-tag">⏱️ ${readTime} min read</span>
-          <span style="font-size: 0.82rem; color: var(--text-muted);">Updated: ${formatDate(chapter.updated)}</span>
+    <header class="pdf-doc-header">
+      <div class="pdf-doc-kicker">
+        <span class="pdf-doc-badge">${className} &bull; Chapter ${chapter.chapterNumber}</span>
+        <div class="pdf-doc-meta">
+          <span>${readTime} min read</span>
+          <span>&bull;</span>
+          <span>Updated: ${formatDate(chapter.updated)}</span>
         </div>
       </div>
-      <h1 class="notes-main-title">Chapter ${chapter.chapterNumber}: ${chapter.title}</h1>
-      ${chapter.author ? `<p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.35rem; font-weight: 600;">${chapter.author}</p>` : ''}
-      
-      <div style="display: flex; gap: 0.75rem; margin-top: 1.35rem; padding-top: 1.1rem; border-top: 1px solid var(--border); flex-wrap: wrap;">
-        <a href="#${classHash}" style="background: var(--background); border: 1px solid var(--border); padding: 0.45rem 0.95rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.88rem; color: var(--text);">
-          &larr; Back to ${className}
-        </a>
-        <button onclick="copyCurrentNoteLink()" style="background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); padding: 0.45rem 0.95rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">
-          🔗 Share Note Link
-        </button>
-        <button onclick="window.print()" style="background: var(--primary); color: #ffffff; border: none; padding: 0.45rem 0.95rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 3px 8px rgba(30,58,138,0.2);">
-          🖨️ Print Notes
-        </button>
-      </div>
+      <h1 class="pdf-doc-title">${chapter.title}</h1>
+      ${chapter.author ? `<p class="pdf-doc-author">${chapter.author}</p>` : ''}
     </header>
   `;
 
-  // Build Table of Contents & Topics HTML
+  // Build Table of Contents & Preserved Chapter Content
   let tocHtml = '';
   let topicsHtml = '';
 
-  if (chapter.topics && chapter.topics.length > 0) {
+  if (topics.length > 0) {
     tocHtml = `
       <nav class="toc-box" aria-label="Table of Contents">
         <h2 class="toc-title">Table of Contents</h2>
         <ul class="toc-list">
     `;
 
-    chapter.topics.forEach((topic, idx) => {
-      const topicSlug = `topic-${idx + 1}-${slugify(topic.title)}`;
+    topics.forEach((topic, idx) => {
+      const topicSlug = topicSlugs[idx];
       const numStr = (idx + 1).toString().padStart(2, '0');
 
       tocHtml += `
         <li class="toc-item">
-          <a href="#${topicSlug}" onclick="scrollToTopic(event, '${topicSlug}')"><strong>${numStr}.</strong> ${topic.title}</a>
+          <a href="#${topicSlug}" onclick="pdfGoToSection(event, ${idx + 1})"><strong>${numStr}.</strong> ${topic.title}</a>
         </li>
       `;
 
       topicsHtml += `
-        <section id="${topicSlug}" class="topic-section">
+        <section id="${topicSlug}" class="topic-section" data-page-num="${idx + 1}">
           <h2>${topic.title}</h2>
           <div>${topic.content}</div>
         </section>
@@ -306,31 +468,212 @@ function renderNotesReader(noteId) {
   const nextCh = chapterIndex < allChapters.length - 1 ? allChapters[chapterIndex + 1] : null;
 
   const navFooterHtml = `
-    <div style="display: flex; justify-content: space-between; margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border); gap: 1rem; flex-wrap: wrap;">
+    <div class="pdf-doc-footer-nav">
       ${prevCh ? `
-        <a href="#notes?id=${prevCh.id}" style="padding: 0.85rem 1.35rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--text); box-shadow: var(--card-shadow); transition: all 0.2s ease;">
-          <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase;">&larr; Previous Chapter</div>
-          <div style="font-weight: 800; color: var(--primary); font-size: 0.98rem;">Ch. ${prevCh.chapterNumber}: ${prevCh.title}</div>
+        <a href="#notes?id=${prevCh.id}" class="pdf-footer-nav-card">
+          <div class="pdf-footer-nav-dir">&larr; Previous Chapter</div>
+          <div class="pdf-footer-nav-title">Ch. ${prevCh.chapterNumber}: ${prevCh.title}</div>
         </a>
       ` : `<div></div>`}
 
       ${nextCh ? `
-        <a href="#notes?id=${nextCh.id}" style="padding: 0.85rem 1.35rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); text-decoration: none; color: var(--text); text-align: right; box-shadow: var(--card-shadow); transition: all 0.2s ease;">
-          <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 800; text-transform: uppercase;">Next Chapter &rarr;</div>
-          <div style="font-weight: 800; color: var(--primary); font-size: 0.98rem;">Ch. ${nextCh.chapterNumber}: ${nextCh.title}</div>
+        <a href="#notes?id=${nextCh.id}" class="pdf-footer-nav-card" style="text-align: right;">
+          <div class="pdf-footer-nav-dir">Next Chapter &rarr;</div>
+          <div class="pdf-footer-nav-title">Ch. ${nextCh.chapterNumber}: ${nextCh.title}</div>
         </a>
       ` : `<div></div>`}
     </div>
   `;
 
-  readerArea.innerHTML = breadcrumbHtml + headerHtml + tocHtml + `<article class="notes-body">${topicsHtml}</article>` + navFooterHtml;
+  const collapsedClass = pdfReaderState.sidebarCollapsed ? ' sidebar-collapsed' : '';
+  const fitWidthClass = pdfReaderState.fitWidth ? ' fit-width' : '';
+
+  readerArea.innerHTML = `
+    <div id="pdf-reader-shell" class="pdf-reader-shell${collapsedClass}">
+      ${sidebarHtml}
+      <div class="pdf-main-column">
+        ${toolbarHtml}
+        <div class="pdf-stage">
+          <div id="pdf-doc-page" class="pdf-doc-page${fitWidthClass}" style="--pdf-zoom: ${pdfReaderState.zoom};">
+            ${breadcrumbHtml}
+            ${headerHtml}
+            ${tocHtml}
+            <article class="notes-body">${topicsHtml}</article>
+            ${navFooterHtml}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
 
   // Enhancements: Add copy button to code blocks inside notes body
   enhanceCodeBlocks(readerArea);
 
   // Presentation Enhancement: Convert fragmented floating cards into standard structured tables
   enhanceEducationalLayouts(readerArea);
+
+  // Sync page indicator and active sidebar section as user scrolls
+  initPdfScrollSync();
+
+  // If navigated with a target topic index (e.g. from another chapter in sidebar), scroll directly to it
+  if (targetTopicIdx !== null && targetTopicIdx >= 0 && targetTopicIdx < topics.length) {
+    setTimeout(() => pdfGoToPage(targetTopicIdx + 1, false), 60);
+  }
 }
+
+function togglePdfSidebar() {
+  const shell = document.getElementById('pdf-reader-shell');
+  if (!shell) return;
+  shell.classList.toggle('sidebar-collapsed');
+  pdfReaderState.sidebarCollapsed = shell.classList.contains('sidebar-collapsed');
+}
+
+function closeMobileSidebarIfNeeded() {
+  if (window.innerWidth <= 1024) {
+    pdfReaderState.sidebarCollapsed = true;
+    const shell = document.getElementById('pdf-reader-shell');
+    if (shell) shell.classList.add('sidebar-collapsed');
+  }
+}
+
+function toggleSidebarChapter(chId) {
+  const item = document.querySelector(`.pdf-sidebar-chapter[data-ch-id="${chId}"]`);
+  if (item) item.classList.toggle('expanded');
+}
+
+function pdfGoToSection(e, pageNum) {
+  if (e) e.preventDefault();
+  pdfGoToPage(pageNum, true);
+  closeMobileSidebarIfNeeded();
+}
+
+function pdfGoToPage(pageNum, smooth = true) {
+  const clamped = Math.max(1, Math.min(pdfReaderState.totalPages, pageNum));
+  const slug = pdfReaderState.topicSlugs[clamped - 1];
+  const target = slug ? document.getElementById(slug) : null;
+  if (target) {
+    target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+  }
+  updatePdfActivePage(clamped);
+}
+
+function pdfPrevPage() {
+  if (pdfReaderState.currentPage > 1) {
+    pdfGoToPage(pdfReaderState.currentPage - 1, true);
+  }
+}
+
+function pdfNextPage() {
+  if (pdfReaderState.currentPage < pdfReaderState.totalPages) {
+    pdfGoToPage(pdfReaderState.currentPage + 1, true);
+  }
+}
+
+function pdfJumpFromInput(input) {
+  const val = parseInt(input.value, 10);
+  if (!Number.isNaN(val)) {
+    pdfGoToPage(val, true);
+  } else {
+    input.value = pdfReaderState.currentPage;
+  }
+}
+
+function updatePdfActivePage(pageNum) {
+  pdfReaderState.currentPage = pageNum;
+  const pageInput = document.getElementById('pdf-page-input');
+  if (pageInput && document.activeElement !== pageInput) {
+    pageInput.value = pageNum;
+  }
+  const prevBtn = document.getElementById('pdf-prev-page-btn');
+  const nextBtn = document.getElementById('pdf-next-page-btn');
+  if (prevBtn) prevBtn.disabled = pageNum <= 1;
+  if (nextBtn) nextBtn.disabled = pageNum >= pdfReaderState.totalPages;
+
+  const secLinks = document.querySelectorAll('.pdf-sidebar-chapter .pdf-sec-link[data-page-num]');
+  secLinks.forEach(link => {
+    const p = parseInt(link.getAttribute('data-page-num'), 10);
+    if (p === pageNum) link.classList.add('active-section');
+    else link.classList.remove('active-section');
+  });
+}
+
+function initPdfScrollSync() {
+  if (pdfScrollHandler) {
+    window.removeEventListener('scroll', pdfScrollHandler);
+  }
+  pdfScrollHandler = () => {
+    const sections = document.querySelectorAll('.topic-section[data-page-num]');
+    if (!sections.length) return;
+    const offset = document.body.classList.contains('is-reader-fullscreen') ? 95 : 150;
+    let activePage = 1;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= offset) {
+        activePage = parseInt(sec.getAttribute('data-page-num'), 10) || 1;
+      }
+    });
+    if (activePage !== pdfReaderState.currentPage) {
+      updatePdfActivePage(activePage);
+    }
+  };
+  window.addEventListener('scroll', pdfScrollHandler, { passive: true });
+}
+
+function applyPdfZoom() {
+  const docPage = document.getElementById('pdf-doc-page');
+  const readout = document.getElementById('pdf-zoom-readout');
+  const fitWidthBtn = document.getElementById('pdf-fit-width-btn');
+  const fitPageBtn = document.getElementById('pdf-fit-page-btn');
+  const pct = Math.round(pdfReaderState.zoom * 100);
+
+  if (docPage) {
+    docPage.style.setProperty('--pdf-zoom', pdfReaderState.zoom.toFixed(2));
+    if (pdfReaderState.fitWidth) docPage.classList.add('fit-width');
+    else docPage.classList.remove('fit-width');
+  }
+  if (readout) readout.textContent = `${pct}%`;
+  if (fitWidthBtn) fitWidthBtn.classList.toggle('active-mode', pdfReaderState.fitWidth);
+  if (fitPageBtn) fitPageBtn.classList.toggle('active-mode', !pdfReaderState.fitWidth && pct === 100);
+}
+
+function pdfZoomIn() {
+  pdfReaderState.fitWidth = false;
+  pdfReaderState.zoom = Math.min(1.5, Math.round((pdfReaderState.zoom + 0.1) * 10) / 10);
+  applyPdfZoom();
+}
+
+function pdfZoomOut() {
+  pdfReaderState.fitWidth = false;
+  pdfReaderState.zoom = Math.max(0.7, Math.round((pdfReaderState.zoom - 0.1) * 10) / 10);
+  applyPdfZoom();
+}
+
+function pdfFitWidth() {
+  pdfReaderState.fitWidth = true;
+  pdfReaderState.zoom = 1;
+  applyPdfZoom();
+}
+
+function pdfFitPage() {
+  pdfReaderState.fitWidth = false;
+  pdfReaderState.zoom = 1;
+  applyPdfZoom();
+}
+
+function togglePdfFullscreen() {
+  const active = document.body.classList.toggle('is-reader-fullscreen');
+  const btn = document.getElementById('pdf-fullscreen-btn');
+  if (btn) btn.textContent = active ? 'Exit Fullscreen' : 'Fullscreen';
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('is-reader-fullscreen')) {
+    const searchModal = document.getElementById('search-modal');
+    if (!searchModal || !searchModal.classList.contains('open')) {
+      togglePdfFullscreen();
+    }
+  }
+});
 
 /* --------------------------------------------------------------------------
    Educational Presentation Enhancer

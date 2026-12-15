@@ -1,0 +1,1250 @@
+/* ==========================================================================
+   STUDY WITH ANKIT — PDF-STYLE DIGITAL TEXTBOOK & CLASS READER STYLESHEET
+   Strictly scoped to body.is-class-view and body.is-reader-view
+   Homepage (#view-home) remains 100% untouched.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Scoped Palette & Typography (Light & Dark Modes)
+   -------------------------------------------------------------------------- */
+body.is-class-view,
+body.is-reader-view {
+  --pdf-workspace: #F1F5F9;
+  --pdf-sidebar: #FFFFFF;
+  --pdf-sidebar-hover: #F8FAFC;
+  --pdf-toolbar: #FFFFFF;
+  --pdf-doc: #FFFFFF;
+  --pdf-heading: #0F172A;
+  --pdf-body: #334155;
+  --pdf-muted: #64748B;
+  --pdf-accent: #2563EB;
+  --pdf-accent-hover: #1D4ED8;
+  --pdf-border: #E2E8F0;
+  --pdf-def-bg: #EFF6FF;
+  --pdf-table-head: #F1F5F9;
+  --pdf-doc-shadow: 0 4px 24px -4px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.04);
+
+  /* Sync existing variables for inline-styled content inside notes-data.js */
+  --background: #F1F5F9;
+  --surface: #FFFFFF;
+  --surface-secondary: #F8FAFC;
+  --surface-raised: #FFFFFF;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --primary: #2563EB;
+  --primary-dark: #1E40AF;
+  --primary-hover: #1D4ED8;
+  --primary-light: #EFF6FF;
+  --primary-border: #BFDBFE;
+  --border: #E2E8F0;
+  --border-focus: #94A3B8;
+
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--pdf-workspace) !important;
+  background-image: none !important;
+  color: var(--pdf-body);
+}
+
+[data-theme="dark"] body.is-class-view,
+[data-theme="dark"] body.is-reader-view {
+  --pdf-workspace: #0B1220;
+  --pdf-sidebar: #111827;
+  --pdf-sidebar-hover: #1E293B;
+  --pdf-toolbar: #111827;
+  --pdf-doc: #151F30;
+  --pdf-heading: #F8FAFC;
+  --pdf-body: #CBD5E1;
+  --pdf-muted: #94A3B8;
+  --pdf-accent: #3B82F6;
+  --pdf-accent-hover: #60A5FA;
+  --pdf-border: #334155;
+  --pdf-def-bg: #172B48;
+  --pdf-table-head: #1E293B;
+  --pdf-doc-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.45);
+
+  --background: #0B1220;
+  --surface: #151F30;
+  --surface-secondary: #111827;
+  --surface-raised: #1E293B;
+  --text: #F8FAFC;
+  --text-muted: #94A3B8;
+  --primary: #3B82F6;
+  --primary-dark: #60A5FA;
+  --primary-hover: #60A5FA;
+  --primary-light: #172B48;
+  --primary-border: rgba(59, 130, 246, 0.35);
+  --border: #334155;
+  --border-focus: #475569;
+}
+
+/* --------------------------------------------------------------------------
+   2. Scoped Header Adjustments on Class & Reader Views
+   -------------------------------------------------------------------------- */
+body.is-class-view .site-header,
+body.is-reader-view .site-header {
+  background-color: var(--pdf-toolbar) !important;
+  border-bottom: 1px solid var(--pdf-border) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+  backdrop-filter: none !important;
+}
+
+body.is-class-view .brand,
+body.is-reader-view .brand {
+  color: var(--pdf-heading) !important;
+}
+
+body.is-class-view .brand-title-gold,
+body.is-reader-view .brand-title-gold {
+  color: #D97706 !important;
+  text-shadow: none !important;
+}
+
+[data-theme="dark"] body.is-class-view .brand-title-gold,
+[data-theme="dark"] body.is-reader-view .brand-title-gold {
+  color: #FBBF24 !important;
+}
+
+body.is-class-view .nav-link,
+body.is-reader-view .nav-link {
+  color: var(--pdf-muted) !important;
+  border-radius: 6px !important;
+}
+
+body.is-class-view .nav-link:hover,
+body.is-reader-view .nav-link:hover {
+  color: var(--pdf-accent) !important;
+  background-color: var(--pdf-def-bg) !important;
+}
+
+/* Remove homepage pill styling from Home when on class/reader pages */
+body.is-class-view .nav-link.active-home-pill:not(.active),
+body.is-reader-view .nav-link.active-home-pill:not(.active) {
+  background: transparent !important;
+  color: var(--pdf-muted) !important;
+  box-shadow: none !important;
+  padding: 0.35rem 0.75rem !important;
+  border-radius: 6px !important;
+}
+
+body.is-class-view .nav-link.active-home-pill:not(.active)::after,
+body.is-reader-view .nav-link.active-home-pill:not(.active)::after {
+  display: none !important;
+}
+
+body.is-class-view .nav-link.active,
+body.is-reader-view .nav-link.active {
+  color: var(--pdf-accent) !important;
+  background-color: var(--pdf-def-bg) !important;
+  font-weight: 700 !important;
+  box-shadow: inset 0 -2px 0 var(--pdf-accent) !important;
+}
+
+body.is-class-view .icon-btn,
+body.is-reader-view .icon-btn {
+  background: var(--pdf-workspace) !important;
+  border: 1px solid var(--pdf-border) !important;
+  color: var(--pdf-muted) !important;
+}
+
+body.is-class-view .icon-btn:hover,
+body.is-reader-view .icon-btn:hover {
+  color: var(--pdf-accent) !important;
+  border-color: var(--pdf-accent) !important;
+  background: var(--pdf-def-bg) !important;
+}
+
+body.is-class-view .hamburger-btn,
+body.is-reader-view .hamburger-btn {
+  color: var(--pdf-heading) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Class Pages & Academic Chapter Listing (Section 4)
+   -------------------------------------------------------------------------- */
+body.is-class-view .main-content {
+  padding: 2rem 0 4rem !important;
+  background: var(--pdf-workspace) !important;
+}
+
+body.is-class-view .breadcrumb {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 1.25rem;
+  color: var(--pdf-muted);
+}
+
+body.is-class-view .breadcrumb a {
+  color: var(--pdf-muted);
+}
+
+body.is-class-view .breadcrumb a:hover {
+  color: var(--pdf-accent);
+}
+
+.class-academic-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--pdf-doc);
+  border: 1px solid var(--pdf-border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.class-meta-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.class-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: var(--pdf-def-bg);
+  color: var(--pdf-accent);
+  border: 1px solid var(--primary-border);
+}
+
+.class-meta-count {
+  background: var(--pdf-workspace);
+  color: var(--pdf-body);
+  border-color: var(--pdf-border);
+}
+
+.class-filter-wrap {
+  position: relative;
+  min-width: 240px;
+  flex: 1;
+  max-width: 340px;
+}
+
+.class-filter-input {
+  width: 100%;
+  padding: 0.5rem 0.85rem 0.5rem 2.2rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--pdf-heading);
+  background: var(--pdf-workspace);
+  border: 1px solid var(--pdf-border);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.class-filter-input:focus {
+  border-color: var(--pdf-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.class-filter-icon {
+  position: absolute;
+  left: 0.72rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pdf-muted);
+  pointer-events: none;
+}
+
+body.is-class-view .chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 1rem;
+}
+
+body.is-class-view .chapter-card {
+  background: var(--pdf-doc);
+  border: 1px solid var(--pdf-border);
+  border-radius: 10px;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+body.is-class-view .chapter-card:hover {
+  border-color: var(--pdf-accent);
+  box-shadow: 0 6px 18px -4px rgba(37, 99, 235, 0.14);
+  transform: translateY(-2px);
+}
+
+.chapter-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.chapter-num-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pdf-accent);
+  background: var(--pdf-def-bg);
+  padding: 0.24rem 0.6rem;
+  border-radius: 5px;
+}
+
+body.is-class-view .chapter-title {
+  color: var(--pdf-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0 0 0.45rem;
+  line-height: 1.35;
+}
+
+body.is-class-view .class-card-desc {
+  color: var(--pdf-muted);
+  font-size: 0.89rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+body.is-class-view .chapter-card-footer {
+  border-top: 1px solid var(--pdf-border);
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+}
+
+body.is-class-view .reading-time-tag {
+  background: var(--pdf-workspace);
+  border: 1px solid var(--pdf-border);
+  color: var(--pdf-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   4. PDF Reader Workspace Shell (Section 2, 5, 6, 7)
+   -------------------------------------------------------------------------- */
+body.is-reader-view .main-content {
+  padding: 0 !important;
+  background: var(--pdf-workspace) !important;
+}
+
+body.is-reader-view .reading-container {
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.pdf-reader-shell {
+  display: flex;
+  min-height: calc(100vh - 56px);
+  width: 100%;
+  background: var(--pdf-workspace);
+  position: relative;
+}
+
+/* Left Chapter Sidebar (Section 5) */
+.pdf-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--pdf-sidebar);
+  border-right: 1px solid var(--pdf-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  z-index: 60;
+  transition: width 0.22s ease, transform 0.22s ease, opacity 0.22s ease;
+}
+
+.pdf-reader-shell.sidebar-collapsed .pdf-sidebar {
+  width: 0;
+  border-right: none;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pdf-sidebar-header {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--pdf-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--pdf-sidebar);
+}
+
+.pdf-sidebar-class-info {
+  min-width: 0;
+}
+
+.pdf-sidebar-class-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--pdf-accent);
+  display: block;
+}
+
+.pdf-sidebar-subject {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--pdf-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pdf-sidebar-close-btn {
+  background: transparent;
+  border: 1px solid var(--pdf-border);
+  color: var(--pdf-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pdf-sidebar-close-btn:hover {
+  color: var(--pdf-heading);
+  background: var(--pdf-sidebar-hover);
+}
+
+.pdf-sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.65rem 0.55rem 1.5rem;
+}
+
+.pdf-sidebar-chapter {
+  border-bottom: 1px solid var(--pdf-border);
+  padding: 0.25rem 0;
+}
+
+.pdf-sidebar-chapter:last-child {
+  border-bottom: none;
+}
+
+.pdf-ch-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 6px;
+  padding: 0.42rem 0.45rem;
+  transition: background-color 0.15s ease;
+}
+
+.pdf-ch-row:hover {
+  background: var(--pdf-sidebar-hover);
+}
+
+.pdf-ch-row.active-chapter {
+  background: var(--pdf-def-bg);
+}
+
+.pdf-ch-toggle {
+  background: transparent;
+  border: none;
+  color: var(--pdf-muted);
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.15s ease;
+}
+
+.pdf-ch-toggle:hover {
+  color: var(--pdf-heading);
+}
+
+.pdf-sidebar-chapter.expanded .pdf-ch-toggle svg {
+  transform: rotate(90deg);
+}
+
+.pdf-ch-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  color: var(--pdf-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.pdf-ch-row.active-chapter .pdf-ch-link {
+  color: var(--pdf-accent);
+  font-weight: 700;
+}
+
+.pdf-ch-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--pdf-muted);
+}
+
+.pdf-ch-row.active-chapter .pdf-ch-icon {
+  color: var(--pdf-accent);
+}
+
+.pdf-ch-sections {
+  display: none;
+  list-style: none;
+  margin: 0.2rem 0 0.4rem 1.55rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--pdf-border);
+}
+
+.pdf-sidebar-chapter.expanded .pdf-ch-sections {
+  display: block;
+}
+
+.pdf-sec-link {
+  display: block;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--pdf-muted);
+  border-radius: 5px;
+  text-decoration: none;
+  margin-bottom: 0.1rem;
+}
+
+.pdf-sec-link:hover {
+  color: var(--pdf-heading);
+  background: var(--pdf-sidebar-hover);
+}
+
+.pdf-sec-link.active-section {
+  color: var(--pdf-accent);
+  background: var(--pdf-def-bg);
+  font-weight: 600;
+}
+
+.pdf-sidebar-backdrop {
+  display: none;
+}
+
+/* Main Column: Toolbar + Document Stage */
+.pdf-main-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--pdf-workspace);
+}
+
+/* --------------------------------------------------------------------------
+   5. PDF Document Toolbar (Section 6)
+   -------------------------------------------------------------------------- */
+.pdf-toolbar {
+  position: sticky;
+  top: 56px;
+  z-index: 50;
+  background: var(--pdf-toolbar);
+  border-bottom: 1px solid var(--pdf-border);
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.pdf-tb-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.pdf-tb-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--pdf-border);
+  margin: 0 0.25rem;
+}
+
+.pdf-tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  height: 32px;
+  padding: 0 0.6rem;
+  background: transparent;
+  border: 1px solid var(--pdf-border);
+  border-radius: 6px;
+  color: var(--pdf-body);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pdf-tb-btn:hover:not(:disabled) {
+  background: var(--pdf-def-bg);
+  border-color: var(--primary-border);
+  color: var(--pdf-accent);
+}
+
+.pdf-tb-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.pdf-tb-btn.active-mode {
+  background: var(--pdf-def-bg);
+  border-color: var(--pdf-accent);
+  color: var(--pdf-accent);
+}
+
+.pdf-tb-btn-primary {
+  background: var(--pdf-accent);
+  border-color: var(--pdf-accent);
+  color: #ffffff;
+}
+
+.pdf-tb-btn-primary:hover:not(:disabled) {
+  background: var(--pdf-accent-hover);
+  border-color: var(--pdf-accent-hover);
+  color: #ffffff;
+}
+
+.pdf-tb-doc-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--pdf-heading);
+  max-width: 210px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 0.2rem;
+}
+
+.pdf-page-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pdf-muted);
+  padding: 0 0.25rem;
+}
+
+.pdf-page-input {
+  width: 40px;
+  height: 28px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--pdf-heading);
+  background: var(--pdf-workspace);
+  border: 1px solid var(--pdf-border);
+  border-radius: 5px;
+  outline: none;
+}
+
+.pdf-page-input:focus {
+  border-color: var(--pdf-accent);
+}
+
+.pdf-zoom-readout {
+  min-width: 48px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--pdf-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   6. Central Textbook Document Stage & Paper Page (Sections 7, 8, 9, 10, 11)
+   -------------------------------------------------------------------------- */
+.pdf-stage {
+  flex: 1;
+  padding: 2rem 1.5rem 3.5rem;
+  overflow-x: auto;
+}
+
+.pdf-doc-page {
+  --pdf-zoom: 1;
+  width: 100%;
+  max-width: calc(900px * var(--pdf-zoom));
+  margin: 0 auto;
+  background: var(--pdf-doc);
+  border: 1px solid var(--pdf-border);
+  border-radius: 6px;
+  box-shadow: var(--pdf-doc-shadow);
+  padding: 60px;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--pdf-body);
+  transition: max-width 0.18s ease;
+}
+
+.pdf-doc-page.fit-width {
+  max-width: 100% !important;
+}
+
+/* Document Breadcrumb & Header inside White Textbook Page */
+body.is-reader-view .breadcrumb {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--pdf-muted);
+}
+
+body.is-reader-view .breadcrumb a {
+  color: var(--pdf-muted);
+}
+
+body.is-reader-view .breadcrumb a:hover {
+  color: var(--pdf-accent);
+}
+
+.pdf-doc-header {
+  border-bottom: 2px solid var(--pdf-border);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.pdf-doc-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.pdf-doc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--pdf-accent);
+  background: var(--pdf-def-bg);
+  border: 1px solid var(--primary-border);
+  padding: 0.25rem 0.7rem;
+  border-radius: 5px;
+}
+
+.pdf-doc-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--pdf-muted);
+  font-weight: 500;
+}
+
+.pdf-doc-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: calc(32px * var(--pdf-zoom));
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--pdf-heading);
+  margin: 0;
+}
+
+.pdf-doc-author {
+  margin-top: 0.5rem;
+  font-size: calc(14px * var(--pdf-zoom));
+  color: var(--pdf-muted);
+  font-weight: 500;
+}
+
+/* Inline Table of Contents inside Document */
+body.is-reader-view .toc-box {
+  background: var(--pdf-sidebar-hover);
+  border: 1px solid var(--pdf-border);
+  border-left: 4px solid var(--pdf-accent);
+  border-radius: 6px;
+  padding: 1.15rem 1.4rem;
+  margin-bottom: 2.25rem;
+  box-shadow: none;
+}
+
+body.is-reader-view .toc-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--pdf-accent);
+  margin-bottom: 0.65rem;
+}
+
+body.is-reader-view .toc-item a {
+  font-size: calc(14.5px * var(--pdf-zoom));
+  color: var(--pdf-body);
+}
+
+/* Textbook Typography (Section 8) */
+body.is-reader-view .notes-body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: calc(16.5px * var(--pdf-zoom));
+  line-height: 1.75;
+  color: var(--pdf-body);
+}
+
+body.is-reader-view .topic-section {
+  padding-top: 0.5rem;
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 120px;
+}
+
+body.is-reader-view .notes-body h1,
+body.is-reader-view .notes-body h2,
+body.is-reader-view .notes-body h3,
+body.is-reader-view .notes-body h4 {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  color: var(--pdf-heading);
+  font-weight: 700;
+  scroll-margin-top: 120px;
+}
+
+body.is-reader-view .notes-body h2 {
+  font-size: calc(23px * var(--pdf-zoom));
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1.5px solid var(--pdf-border);
+}
+
+body.is-reader-view .topic-section:first-child > h2 {
+  margin-top: 0.25rem;
+}
+
+body.is-reader-view .notes-body h3 {
+  font-size: calc(19px * var(--pdf-zoom));
+  line-height: 1.35;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+body.is-reader-view .notes-body h4 {
+  font-size: calc(17px * var(--pdf-zoom));
+  line-height: 1.4;
+  margin-top: 1.35rem;
+  margin-bottom: 0.6rem;
+}
+
+body.is-reader-view .notes-body p {
+  font-size: calc(16.5px * var(--pdf-zoom));
+  line-height: 1.75;
+  color: var(--pdf-body);
+  margin-bottom: 1.15rem;
+}
+
+body.is-reader-view .notes-body ul,
+body.is-reader-view .notes-body ol {
+  font-size: calc(16.5px * var(--pdf-zoom));
+  line-height: 1.75;
+  color: var(--pdf-body);
+  margin-bottom: 1.2rem;
+  padding-left: 1.65rem;
+}
+
+body.is-reader-view .notes-body li {
+  margin-bottom: 0.45rem;
+}
+
+/* Definitions & Callouts (Sections 9, 10, 11) */
+body.is-reader-view .callout {
+  background: var(--pdf-def-bg);
+  border: 1px solid var(--primary-border);
+  border-left: 4px solid var(--pdf-accent);
+  border-radius: 6px;
+  padding: 1.15rem 1.35rem;
+  margin: 1.5rem 0;
+  box-shadow: none;
+  color: var(--pdf-body);
+}
+
+body.is-reader-view .callout-title {
+  color: var(--pdf-accent);
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.45rem;
+}
+
+body.is-reader-view .callout-remember {
+  background: var(--pdf-def-bg);
+  border-color: var(--primary-border);
+  border-left-color: var(--pdf-accent);
+}
+
+body.is-reader-view .callout-remember .callout-title {
+  color: var(--pdf-accent);
+}
+
+body.is-reader-view .callout-quickcheck {
+  background: rgba(22, 163, 74, 0.07);
+  border-color: rgba(22, 163, 74, 0.25);
+  border-left-color: #16A34A;
+}
+
+body.is-reader-view .callout-quickcheck .callout-title {
+  color: #15803D;
+}
+
+[data-theme="dark"] body.is-reader-view .callout-quickcheck .callout-title {
+  color: #4ADE80;
+}
+
+body.is-reader-view .recap-box,
+body.is-reader-view .note-box {
+  background: var(--pdf-def-bg) !important;
+  border: 1px solid var(--primary-border) !important;
+  border-left: 4px solid var(--pdf-accent) !important;
+  border-radius: 6px !important;
+  padding: 1.35rem 1.5rem !important;
+  margin: 1.6rem 0 !important;
+  color: var(--pdf-body);
+}
+
+/* Tables (Section 9) */
+body.is-reader-view .table-responsive,
+body.is-reader-view .educational-table-wrapper {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border: 1px solid var(--pdf-border);
+  border-radius: 6px;
+  background: var(--pdf-doc);
+  box-shadow: none;
+}
+
+body.is-reader-view .notes-table,
+body.is-reader-view .educational-structured-table,
+body.is-reader-view .data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: calc(14.5px * var(--pdf-zoom));
+  line-height: 1.6;
+  background: var(--pdf-doc);
+}
+
+body.is-reader-view .notes-table th,
+body.is-reader-view .educational-structured-table th,
+body.is-reader-view .data-table th {
+  background: var(--pdf-table-head) !important;
+  color: var(--pdf-heading) !important;
+  font-weight: 700;
+  font-size: calc(13.5px * var(--pdf-zoom));
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.78rem 1rem;
+  border-bottom: 1.5px solid var(--pdf-border) !important;
+  border-right: 1px solid var(--pdf-border);
+  text-align: left;
+}
+
+body.is-reader-view .notes-table td,
+body.is-reader-view .educational-structured-table td,
+body.is-reader-view .data-table td {
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid var(--pdf-border);
+  border-right: 1px solid var(--pdf-border);
+  color: var(--pdf-body);
+  vertical-align: top;
+}
+
+body.is-reader-view .notes-table th:last-child,
+body.is-reader-view .notes-table td:last-child,
+body.is-reader-view .educational-structured-table th:last-child,
+body.is-reader-view .educational-structured-table td:last-child,
+body.is-reader-view .data-table th:last-child,
+body.is-reader-view .data-table td:last-child {
+  border-right: none;
+}
+
+body.is-reader-view .notes-table tbody tr:nth-child(even),
+body.is-reader-view .educational-structured-table tbody tr:nth-child(even) {
+  background: var(--pdf-sidebar-hover);
+}
+
+/* Images & Captions (Section 8 & 9) */
+body.is-reader-view .note-figure {
+  margin: 1.65rem 0;
+  text-align: center;
+}
+
+body.is-reader-view .notes-body img,
+body.is-reader-view .note-figure-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--pdf-border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  margin: 0 auto 0.6rem;
+}
+
+body.is-reader-view .note-caption {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: calc(13px * var(--pdf-zoom));
+  color: var(--pdf-muted);
+  font-weight: 500;
+  line-height: 1.45;
+  margin-top: 0.45rem;
+}
+
+/* QA Cards & Exercise Blocks */
+body.is-reader-view .qa-card {
+  background: var(--pdf-sidebar-hover);
+  border: 1px solid var(--pdf-border);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.9rem;
+  box-shadow: none;
+}
+
+body.is-reader-view .qa-card:hover {
+  border-color: var(--primary-border);
+  box-shadow: none;
+}
+
+body.is-reader-view .qa-card-q,
+body.is-reader-view .qa-question {
+  font-weight: 700;
+  font-size: calc(15.5px * var(--pdf-zoom));
+  color: var(--pdf-heading);
+  margin-bottom: 0.4rem;
+}
+
+body.is-reader-view .qa-card-a,
+body.is-reader-view .qa-answer {
+  font-size: calc(15px * var(--pdf-zoom));
+  color: var(--pdf-body);
+  line-height: 1.65;
+}
+
+/* Ensure any legacy light inline blocks inside notes remain legible in dark mode */
+[data-theme="dark"] body.is-reader-view .notes-body [style*="background: #eff6ff"],
+[data-theme="dark"] body.is-reader-view .notes-body [style*="background:#eff6ff"],
+[data-theme="dark"] body.is-reader-view .notes-body [style*="background: #fffbeb"],
+[data-theme="dark"] body.is-reader-view .notes-body [style*="background: #fdf2f8"],
+[data-theme="dark"] body.is-reader-view .notes-body [style*="background: #ecfdf5"] {
+  color: #0F172A !important;
+}
+
+/* Prev / Next Chapter Footer inside Document */
+.pdf-doc-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--pdf-border);
+}
+
+.pdf-footer-nav-card {
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--pdf-border);
+  border-radius: 8px;
+  background: var(--pdf-sidebar-hover);
+  text-decoration: none;
+  color: var(--pdf-body);
+  min-width: 210px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pdf-footer-nav-card:hover {
+  border-color: var(--pdf-accent);
+  background: var(--pdf-def-bg);
+}
+
+.pdf-footer-nav-dir {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pdf-muted);
+}
+
+.pdf-footer-nav-title {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--pdf-accent);
+  margin-top: 0.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Fullscreen Distraction-Free Reading Mode (Section 12)
+   -------------------------------------------------------------------------- */
+body.is-reader-fullscreen .site-header,
+body.is-reader-fullscreen .site-footer,
+body.is-reader-fullscreen .reading-progress-container {
+  display: none !important;
+}
+
+body.is-reader-fullscreen .pdf-reader-shell {
+  min-height: 100vh;
+}
+
+body.is-reader-fullscreen .pdf-sidebar {
+  display: none !important;
+}
+
+body.is-reader-fullscreen .pdf-toolbar {
+  top: 0;
+}
+
+body.is-reader-fullscreen .pdf-stage {
+  padding: 1.75rem 1.5rem 3.5rem;
+}
+
+body.is-reader-fullscreen .pdf-doc-page {
+  max-width: calc(980px * var(--pdf-zoom));
+}
+
+body.is-reader-fullscreen .topic-section,
+body.is-reader-fullscreen .notes-body h1,
+body.is-reader-fullscreen .notes-body h2,
+body.is-reader-fullscreen .notes-body h3,
+body.is-reader-fullscreen .notes-body h4 {
+  scroll-margin-top: 72px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive Breakpoints (Tablet & Mobile - Section 13)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .pdf-sidebar {
+    position: fixed;
+    top: 56px;
+    left: 0;
+    height: calc(100vh - 56px);
+    width: 300px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* On tablet/mobile, collapsed means hidden off-canvas */
+  .pdf-reader-shell.sidebar-collapsed .pdf-sidebar {
+    width: 300px;
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pdf-reader-shell:not(.sidebar-collapsed) .pdf-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 55;
+  }
+
+  .pdf-doc-page {
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pdf-toolbar {
+    padding: 0.45rem 0.65rem;
+    gap: 0.4rem;
+  }
+
+  .pdf-tb-doc-label,
+  .pdf-tb-hide-mobile {
+    display: none !important;
+  }
+
+  .pdf-stage {
+    padding: 0.75rem 0.5rem 2.5rem;
+  }
+
+  .pdf-doc-page {
+    padding: 24px 18px;
+    border-radius: 4px;
+  }
+
+  .pdf-doc-title {
+    font-size: calc(26px * var(--pdf-zoom));
+  }
+
+  body.is-reader-view .notes-body h2 {
+    font-size: calc(20px * var(--pdf-zoom));
+  }
+
+  body.is-reader-view .notes-body h3 {
+    font-size: calc(17.5px * var(--pdf-zoom));
+  }
+
+  .pdf-footer-nav-card {
+    width: 100%;
+    text-align: left !important;
+  }
+
+  body.is-class-view .chapters-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Print / Save as PDF Support
+   -------------------------------------------------------------------------- */
+@media print {
+  body.is-reader-view {
+    background: #FFFFFF !important;
+  }
+
+  body.is-reader-view .pdf-sidebar,
+  body.is-reader-view .pdf-toolbar,
+  body.is-reader-view .pdf-sidebar-backdrop,
+  body.is-reader-view .pdf-doc-footer-nav,
+  body.is-reader-view .breadcrumb {
+    display: none !important;
+  }
+
+  body.is-reader-view .pdf-stage {
+    padding: 0 !important;
+  }
+
+  body.is-reader-view .pdf-doc-page {
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    --pdf-zoom: 1 !important;
+  }
+}
