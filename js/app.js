@@ -132,8 +132,7 @@ function handleRoute() {
     showView(`view-class-${classNum}`);
     renderClassChapters(`class${classNum}`, `class-${classNum}-container`);
   } else if (route === '#about') {
-    document.body.classList.remove('is-class-view', 'is-reader-view', 'is-reader-fullscreen');
-    document.body.classList.add('has-page-bg');
+    document.body.classList.remove('has-page-bg', 'is-class-view', 'is-reader-view', 'is-reader-fullscreen');
     document.title = 'About | Study with Ankit';
     showView('view-about');
   } else if (route === '#notes') {
