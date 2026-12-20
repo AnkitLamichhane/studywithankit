@@ -1483,13 +1483,12 @@ const notesData = {
         "className": "Class 8",
         "updated": "2026-12-20",
         "author": "Prepared by ER. Ankit Lamichhane &mdash; Book 8, Chapter 17",
-        "summary": "Interactive PowerPoint presentation and complete Grade 8 textbook exercise solutions covering Python basics, interactive & script mode, tokens, variables, operators, input/output, type conversion, conditional statements, and loops.",
-        "pptxDocument": {
+        "summary": "Complete PDF learning materials and Grade 8 textbook exercise solutions covering Python basics, interactive & script mode, tokens, variables, operators, input/output, type conversion, conditional statements, and loops.",
+        "pdfDocument": {
           "heading": "Chapter 17 – Programming Language (Python)",
-          "sectionTitle": "Embedded Presentation – Complete Learning Materials",
-          "src": "assets/images/class 8 chapter 17/Python_Chapter17_Class8_final.pptx",
-          "publicBaseUrl": "https://csnotes.ankitlamichhane.com.np/",
-          "downloadName": "Python_Chapter17_Class8_final.pptx"
+          "sectionTitle": "Embedded PDF – Complete Learning Materials",
+          "src": "assets/images/class 8 chapter 17/Python_Chapter17_Class8_final.pdf",
+          "downloadName": "Python_Chapter17_Class8_final.pdf"
         },
         "topics": [
           {
