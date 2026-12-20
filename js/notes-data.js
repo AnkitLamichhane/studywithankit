@@ -1371,42 +1371,16 @@ const notesData = {
         "title": "Web Page Designing Using HTML",
         "subject": "Computer Science",
         "className": "Class 8",
-        "updated": "2026-09-06",
+        "updated": "2026-12-20",
         "author": "Innovative Computer Science &mdash; Book 8, Unit 13",
-        "summary": "Comprehensive guide to HTML tags, basic elements, text formatting, images, marquee, hyperlinks, tables, framesets & complete textbook exercise solutions.",
+        "summary": "Complete PDF learning materials for Web Page Designing Using HTML along with complete Textbook Exercise Solutions (Q1 to Q16).",
+        "pdfDocument": {
+          "heading": "Chapter 13 – HTML",
+          "sectionTitle": "Embedded PDF – Complete Learning Materials",
+          "src": "assets/images/class  8 chapter 13 html/Web_Page_Designing_HTML (1).pdf",
+          "downloadName": "Web_Page_Designing_HTML (1).pdf"
+        },
         "topics": [
-          {
-            "title": "Unit Roadmap & What We'll Cover",
-            "content": "\n              <div class=\"step-card-grid\">\n                <div class=\"step-card\"><span class=\"step-badge\">1.1</span><span>Introduction to HTML &amp; Why learn HTML?</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.2</span><span>HTML Elements, Markup Tags &amp; Attributes</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.3</span><span>Basic Elements (HTML, HEAD, BODY)</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.4</span><span>Structure of an HTML Document</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.5</span><span>Creating &amp; Saving an HTML Document</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.6</span><span>Viewing a Document &amp; Viewing Source Code</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.7</span><span>Formatting &amp; Heading Tags (&lt;H1&gt;..&lt;H6&gt;, &lt;P&gt;, &lt;BR&gt;, &lt;HR&gt;)</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.8</span><span>Text Formatting (&lt;B&gt;, &lt;I&gt;, &lt;U&gt;, &lt;SUP&gt;, &lt;SUB&gt;, &lt;FONT&gt;)</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.9</span><span>Images in HTML (&lt;IMG&gt; tag &amp; attributes)</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.10</span><span>Marquee Text (&lt;MARQUEE&gt; tag)</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.11</span><span>Hyperlinks (&lt;A&gt; anchor tag)</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">1.12</span><span>Tables (&lt;TABLE&gt;, &lt;TR&gt;, &lt;TH&gt;, &lt;TD&gt;, &lt;CAPTION&gt;) &amp; Frames (&lt;FRAMESET&gt;, &lt;FRAME&gt;)</span></div>\n              </div>\n            "
-          },
-          {
-            "title": "1.1 Introduction to HTML",
-            "content": "\n              <p><strong>HTML</strong> stands for <strong>Hyper Text Markup Language</strong>.</p>\n              <ul>\n                <li>It is a web-based, client-side markup language used to develop web pages and websites.</li>\n                <li>Created by <strong>Tim Berners-Lee in 1991 A.D.</strong></li>\n                <li>HTML documents are plain text files containing markup tags that instruct web browsers how to format and display text, images, and media.</li>\n              </ul>\n\n              <div class=\"ui-figure\">\n                <div class=\"ui-figure-header\">📄 Simple HTML Document Example</div>\n                <div class=\"ui-window-box\" style=\"font-family: monospace; background: #0f172a; color: #38bdf8; padding: 1rem; border-radius: 6px;\">\n                  &lt;html&gt;<br>\n                  &nbsp;&nbsp;&lt;p&gt;Hello, Web!&lt;/p&gt;<br>\n                  &lt;/html&gt;\n                </div>\n              </div>\n            "
-          },
-          {
-            "title": "1.2 Why Learn HTML? & Elements, Tags & Attributes",
-            "content": "\n              <h3>Why Learn HTML?</h3>\n              <div class=\"step-card-grid\">\n                <div class=\"step-card\"><span class=\"step-badge\">1</span><span><strong>Create a Website:</strong> Used to design websites and web templates from scratch.</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">2</span><span><strong>Web Designer Skill:</strong> Simple to learn &mdash; starter skill for every web designer.</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">3</span><span><strong>Understand the Web:</strong> Helps optimize websites for speed and performance.</span></div>\n                <div class=\"step-card\"><span class=\"step-badge\">4</span><span><strong>Base of Other Languages:</strong> Makes it easy to learn JavaScript, PHP, CSS, and Python.</span></div>\n              </div>\n\n              <h3>HTML Elements &amp; Markup Tags</h3>\n              <ul>\n                <li>An HTML document is composed of HTML elements.</li>\n                <li>Each element consists of a <strong>start tag</strong>, <strong>content</strong>, and an <strong>end tag</strong>.</li>\n                <li>HTML tags are enclosed in angle brackets (e.g. <code>&lt;html&gt;</code>) and are <strong>not case-sensitive</strong> (<code>&lt;HTML&gt;</code> is same as <code>&lt;html&gt;</code>).</li>\n              </ul>\n\n              <h3>Two Kinds of Tags:</h3>\n              <ul>\n                <li><strong>a. Container Tag (Paired Tag):</strong> Has both a starting tag and a closing tag with a forward slash (<code>/</code>). Starting tag activates effect, closing tag ends it. Examples: <code>&lt;HTML&gt;</code>, <code>&lt;HEAD&gt;</code>, <code>&lt;TITLE&gt;</code>, <code>&lt;BODY&gt;</code>, <code>&lt;B&gt;</code>, <code>&lt;I&gt;</code>, <code>&lt;U&gt;</code>.</li>\n                <li><strong>b. Empty Tag (Singular / Stand-alone Tag):</strong> Has no closing tag. Examples: <code>&lt;BR&gt;</code> (line break), <code>&lt;HR&gt;</code> (horizontal rule), <code>&lt;IMG&gt;</code> (inline image).</li>\n              </ul>\n\n              <h3>Attributes:</h3>\n              <p>Attributes describe additional features or properties of an element. Specified <strong>only inside the starting tag</strong>. Syntax: <code>&lt;Tag_name Attribute1=\"value\"&gt;</code>. Example: <code>&lt;P Align=\"right\"&gt;</code> right aligns paragraph text.</p>\n            "
-          },
-          {
-            "title": "1.3 Basic Elements & Structure of an HTML Document",
-            "content": "\n              <p>All web pages contain three basic structural elements:</p>\n              <ol>\n                <li><strong>&lt;HTML&gt; element:</strong> Encloses the entire HTML document. Tells browser the file is HTML.</li>\n                <li><strong>&lt;HEAD&gt; element:</strong> Appears inside HTML; contains title and metadata (e.g. <code>&lt;TITLE&gt;</code>, <code>&lt;LINK&gt;</code>, <code>&lt;STYLE&gt;</code>, <code>&lt;SCRIPT&gt;</code>).</li>\n                <li><strong>&lt;BODY&gt; element:</strong> Contains all visible contents of document. Supports attributes:\n                  <ul>\n                    <li><code>BGCOLOR=\"color\"</code>: sets background color (e.g. <code>BGCOLOR=\"Yellow\"</code> or <code>#RRGGBB</code>).</li>\n                    <li><code>TEXT=\"color\"</code>: sets default text color.</li>\n                    <li><code>BACKGROUND=\"image_file\"</code>: sets a background image.</li>\n                  </ul>\n                </li>\n              </ol>\n\n              <div class=\"ui-figure\">\n                <div class=\"ui-figure-header\">🏗️ Standard Structure of an HTML Document</div>\n                <div class=\"ui-window-box\" style=\"font-family: monospace; background: #0f172a; color: #f8fafc; padding: 1.25rem; border-radius: 6px; line-height: 1.6;\">\n                  &lt;HTML&gt;<br>\n                  &nbsp;&nbsp;&lt;HEAD&gt;<br>\n                  &nbsp;&nbsp;&nbsp;&nbsp;&lt;TITLE&gt; The title of the page goes here &lt;/TITLE&gt;<br>\n                  &nbsp;&nbsp;&lt;/HEAD&gt;<br>\n                  &nbsp;&nbsp;&lt;BODY&gt;<br>\n                  &nbsp;&nbsp;&nbsp;&nbsp;Contents of the web page are kept here.<br>\n                  &nbsp;&nbsp;&lt;/BODY&gt;<br>\n                  &lt;/HTML&gt;\n                </div>\n              </div>\n            "
-          },
-          {
-            "title": "1.5 Creating, Saving & Viewing HTML Documents",
-            "content": "\n              <h3>Creating &amp; Saving:</h3>\n              <ul>\n                <li>HTML documents are written in plain text editors like <strong>Notepad</strong> or Textpad.</li>\n                <li>Must be saved with <strong>.HTM</strong> or <strong>.HTML</strong> file extension (e.g., <code>Prac1.htm</code>).</li>\n              </ul>\n\n              <div class=\"ui-figure\">\n                <div class=\"ui-figure-header\">📝 Example 1: Dashain Festival HTML Document</div>\n                <div class=\"ui-window-box\" style=\"font-family: monospace; background: #0f172a; color: #fbbf24; padding: 1rem; border-radius: 6px;\">\n                  &lt;HTML&gt;<br>\n                  &lt;HEAD&gt;<br>\n                  &nbsp;&nbsp;&lt;TITLE&gt;Dashain Festival&lt;/TITLE&gt;<br>\n                  &lt;/HEAD&gt;<br>\n                  &lt;BODY&gt;<br>\n                  &nbsp;&nbsp;Dashain is the longest and the most important festival of Nepal.<br>\n                  &nbsp;&nbsp;According to legend, Goddess Durga conquered evils on Dashain day.<br>\n                  &lt;/BODY&gt;<br>\n                  &lt;/HTML&gt;\n                </div>\n              </div>\n\n              <h3>Viewing Document &amp; Source Code:</h3>\n              <ul>\n                <li><strong>Viewing Page:</strong> Open web browser &rarr; File &rarr; Open &rarr; Browse &rarr; select <code>Prac1.htm</code> &rarr; click OK.</li>\n                <li><strong>Viewing Source Code:</strong>\n                  <ul>\n                    <li><em>Method 1:</em> Browser View menu &rarr; select <strong>Source</strong>.</li>\n                    <li><em>Method 2:</em> Right-click anywhere on page &rarr; select <strong>View Source</strong> (opens code in Notepad).</li>\n                  </ul>\n                </li>\n              </ul>\n            "
-          },
-          {
-            "title": "1.7 Formatting Tags: Headings, Paragraph, Line Break & Horizontal Rule",
-            "content": "\n              <h3>Headings (&lt;H1&gt; to &lt;H6&gt;)</h3>\n              <p>Creates 6 levels of headings: <code>&lt;H1&gt;</code> is largest heading, <code>&lt;H6&gt;</code> is smallest. Syntax: <code>&lt;Hn align=\"Left|Right|Center\"&gt;Text&lt;/Hn&gt;</code></p>\n\n              <h3>Paragraph (&lt;P&gt;), Line Break (&lt;BR&gt;) &amp; Horizontal Rule (&lt;HR&gt;)</h3>\n              <ul>\n                <li><code>&lt;P ALIGN=\"left|right|center|justify\"&gt;</code>: Container tag that creates a paragraph.</li>\n                <li><code>&lt;BR&gt;</code>: Empty tag that forces a line break in text.</li>\n                <li><code>&lt;HR ALIGN=\"...\" COLOR=\"...\" SIZE=\"px\" WIDTH=\"px|%\"&gt;</code>: Empty tag that inserts a horizontal line.</li>\n              </ul>\n\n              <div class=\"ui-figure\">\n                <div class=\"ui-figure-header\">💻 Example Code: Operating System Software</div>\n                <div class=\"ui-window-box\" style=\"font-family: monospace; background: #0f172a; color: #38bdf8; padding: 1rem; border-radius: 6px;\">\n                  &lt;BODY bgcolor=\"purple\" text=\"black\"&gt;<br>\n                  &lt;H1 align=\"CENTER\"&gt;Operating System Software&lt;/H1&gt;&lt;HR&gt;<br>\n                  &lt;P align=\"Justify\"&gt;Operating system software coordinates and controls all hardware and software.&lt;/P&gt;<br>\n                  &lt;H2 align=\"right\"&gt;Some basic functions are:&lt;/H2&gt;<br>\n                  &lt;BR&gt;It manages input/output devices.<br>\n                  &lt;BR&gt;It manages computer memory (RAM, storage).<br>\n                  &lt;BR&gt;It provides environment to run software.<br>\n                  &lt;/BODY&gt;\n                </div>\n              </div>\n            "
-          },
-          {
-            "title": "1.8 Text Formatting & The Font Tag",
-            "content": "\n              <h3>Text Styling Tags:</h3>\n              <div class=\"table-responsive\">\n                <table class=\"notes-table\">\n                  <thead>\n                    <tr><th>Tag</th><th>Description</th><th>Example Code</th><th>Output</th></tr>\n                  </thead>\n                  <tbody>\n                    <tr><td><code>&lt;B&gt;</code></td><td>Bolds text</td><td><code>&lt;B&gt;Bold Text&lt;/B&gt;</code></td><td><strong>Bold Text</strong></td></tr>\n                    <tr><td><code>&lt;I&gt;</code></td><td>Italicizes text</td><td><code>&lt;I&gt;Italic Text&lt;/I&gt;</code></td><td><em>Italic Text</em></td></tr>\n                    <tr><td><code>&lt;U&gt;</code></td><td>Underlines text</td><td><code>&lt;U&gt;Underlined Text&lt;/U&gt;</code></td><td><u>Underlined Text</u></td></tr>\n                    <tr><td><code>&lt;SUP&gt;</code></td><td>Superscript (raises text)</td><td><code>(a+b)&lt;sup&gt;2&lt;/sup&gt;</code></td><td>(a+b)<sup>2</sup></td></tr>\n                    <tr><td><code>&lt;SUB&gt;</code></td><td>Subscript (lowers text)</td><td><code>H&lt;sub&gt;2&lt;/sub&gt;O</code></td><td>H<sub>2</sub>O</td></tr>\n                  </tbody>\n                </table>\n              </div>\n\n              <h3>The Font Tag (&lt;FONT&gt;)</h3>\n              <p>Sets text color, size (1 to 7; default 3), and font typeface name. Syntax:</p>\n              <div class=\"ui-figure\">\n                <div class=\"ui-window-box\" style=\"font-family: monospace; background: #0f172a; color: #4ade80; padding: 1rem; border-radius: 6px;\">\n                  &lt;FONT COLOR=\"Red\" SIZE=\"6\" FACE=\"Arial\"&gt;Styled Text&lt;/FONT&gt;\n                </div>\n              </div>\n            "
-          },
-          {
-            "title": "2.0 Images, Marquee Text, Hyperlinks, Tables & Frames",
-            "content": "\n              <h3>Images (&lt;IMG&gt;)</h3>\n              <p>Inline image tag (empty tag). Syntax: <code>&lt;IMG SRC=\"image.jpg\" WIDTH=\"100\" HEIGHT=\"100\" ALIGN=\"Left\" ALT=\"Image text\"&gt;</code></p>\n\n              <h3>Marquee Text (&lt;MARQUEE&gt;)</h3>\n              <p>Creates scrolling text. Syntax: <code>&lt;MARQUEE BEHAVIOR=\"Alternate|Scroll|Slide\" DIRECTION=\"Left|Right|Up|Down\" BGCOLOR=\"yellow\"&gt;Scrolling Text&lt;/MARQUEE&gt;</code></p>\n\n              <h3>Hyperlinks (&lt;A&gt; Anchor Tag)</h3>\n              <p>Links web pages together. Syntax: <code>&lt;A HREF=\"URL\"&gt;Clickable Text&lt;/A&gt;</code>. Examples:</p>\n              <ul>\n                <li>Link to page: <code>&lt;A HREF=\"Prac2.htm\"&gt;Practical Session 2&lt;/A&gt;</code></li>\n                <li>Link to website: <code>&lt;A HREF=\"https://ankitlamichhane.com.np\"&gt;Ankit Website&lt;/A&gt;</code></li>\n                <li>Image as link: <code>&lt;A HREF=\"Pokhara.HTM\"&gt;&lt;IMG SRC=\"pokhara.gif\" WIDTH=\"100\"&gt;&lt;/A&gt;</code></li>\n              </ul>\n\n              <h3>Tables (&lt;TABLE&gt;)</h3>\n              <p>Organizes data in rows (<code>&lt;TR&gt;</code>) and cells (<code>&lt;TH&gt;</code> for heading, <code>&lt;TD&gt;</code> for data). Uses <code>&lt;CAPTION&gt;</code> for table title. Attributes: <code>BORDER</code>, <code>BGCOLOR</code>, <code>CELLPADDING</code>, <code>CELLSPACING</code>.</p>\n\n              <h3>Frames (&lt;FRAMESET&gt; &amp; &lt;FRAME&gt;)</h3>\n              <p>Splits browser window into sub-windows (frames). Note: When <code>&lt;FRAMESET&gt;</code> is used, <code>&lt;BODY&gt;</code> tag is NOT allowed! Example: <code>&lt;FRAMESET COLS=\"25%,75%\"&gt; &lt;FRAME SRC=\"menu.htm\"&gt; &lt;FRAME SRC=\"main.htm\"&gt; &lt;/FRAMESET&gt;</code></p>\n            "
-          },
           {
             "title": "Textbook Exercise Solutions — Complete Q1 to Q16",
             "content": "\n              <h2>Innovative Computer Science &mdash; Book 8, Unit 13 Complete Exercise Solutions</h2>\n\n              <h3>1. Very Short Answer Questions</h3>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">a. What is HTML?</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> HTML (Hyper Text Markup Language) is a client-side markup language used to design and develop web pages and websites.</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">b. What is the HTML tag?</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> An HTML tag is a command enclosed in angle brackets (e.g. <code>&lt;html&gt;</code>) that instructs web browsers how to format and display web page content.</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">c. Define container tag.</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> A container tag (paired tag) is an HTML tag that has both a starting tag (e.g. <code>&lt;B&gt;</code>) and an ending tag (e.g. <code>&lt;/B&gt;</code>) to enclose content.</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">d. What is the attribute of an element?</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> An attribute is a special parameter specified inside an opening tag that describes additional features or formatting properties of an HTML element.</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">e. How many different colors does HTML support?</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> HTML supports 16 standard color names by default and over 16 million colors using hexadecimal codes (<code>#RRGGBB</code>).</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">f. What is the extension of an HTML document file?</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> An HTML document file has the file extension <strong>.HTM</strong> or <strong>.HTML</strong>.</div>\n              </div>\n\n              <h3>2. Short Answer Questions</h3>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">a. List the difference between container and empty tags.</div>\n                <div class=\"qa-card-a\">\n                  <strong>Answer:</strong>\n                  <ul>\n                    <li><em>Container Tag:</em> Requires both starting tag and closing tag (e.g. <code>&lt;H1&gt;...&lt;/H1&gt;</code>, <code>&lt;B&gt;...&lt;/B&gt;</code>).</li>\n                    <li><em>Empty Tag:</em> Has only a starting tag and no closing tag (e.g. <code>&lt;BR&gt;</code>, <code>&lt;HR&gt;</code>, <code>&lt;IMG&gt;</code>).</li>\n                  </ul>\n                </div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">b. What is the heading tag? List the largest and smallest heading tags.</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> The heading tag <code>&lt;Hn&gt;</code> defines heading levels in an HTML document. The largest heading tag is <strong>&lt;H1&gt;</strong> and the smallest heading tag is <strong>&lt;H6&gt;</strong>.</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">c. What is the formatting tag? List any four formatting tags.</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> A formatting tag is used to change the visual appearance, size, or style of text. Four formatting tags: <code>&lt;B&gt;</code> (Bold), <code>&lt;I&gt;</code> (Italic), <code>&lt;U&gt;</code> (Underline), and <code>&lt;FONT&gt;</code>.</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">d. What is the font tag? List the smallest and largest font size values.</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> The <code>&lt;FONT&gt;</code> tag sets font color, size, and typeface face of text. The smallest font size value is <strong>1</strong> and the largest font size value is <strong>7</strong> (default size is 3).</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">e. What is hyperlink? How do you know a text is hypertext?</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> A hyperlink (created using <code>&lt;A&gt;</code> tag) is an element that links one web page to another. We know text is hypertext because it is typically underlined, displayed in a different color, and the mouse cursor changes into a <strong>pointing hand icon</strong> when hovered over it.</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">f. Mention the difference between &lt;TH&gt; and &lt;TD&gt; tags.</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> <code>&lt;TH&gt;</code> (Table Header) defines a header cell with bold, centered text. <code>&lt;TD&gt;</code> (Table Data) defines a standard data cell with normal, left-aligned text.</div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">g. What is the use of the &lt;FRAMESET&gt; tag?</div>\n                <div class=\"qa-card-a\"><strong>Answer:</strong> The <code>&lt;FRAMESET&gt;</code> tag is used to divide a browser window into multiple independent sub-windows (frames) using <code>ROWS</code> or <code>COLS</code> attributes.</div>\n              </div>\n\n              <h3>3. Long Answer Questions</h3>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">a. Describe the main basic elements of a web page.</div>\n                <div class=\"qa-card-a\">\n                  <strong>Answer:</strong> Every HTML document consists of three basic core elements:\n                  <ol>\n                    <li><code>&lt;HTML&gt;</code>: The root element that encloses all other HTML tags and tells the web browser that the file is an HTML document.</li>\n                    <li><code>&lt;HEAD&gt;</code>: The header element that contains metadata, document title (<code>&lt;TITLE&gt;</code>), scripts, and stylesheet links.</li>\n                    <li><code>&lt;BODY&gt;</code>: The body element that contains all visible content displayed on the web page (text, images, tables, links, audio, video).</li>\n                  </ol>\n                </div>\n              </div>\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">b. What is a hyperlink? Describe the methods to insert hyperlinks.</div>\n                <div class=\"qa-card-a\">\n                  <strong>Answer:</strong> A hyperlink is a link that connects a web page to another document or section. It is created using the anchor tag <code>&lt;A HREF=\"URL\"&gt;</code>.\n                  <br><br><strong>Methods to insert hyperlinks:</strong>\n                  <ul>\n                    <li><strong>Text Hyperlink:</strong> <code>&lt;A HREF=\"page2.html\"&gt;Go to Page 2&lt;/A&gt;</code></li>\n                    <li><strong>Image Hyperlink:</strong> <code>&lt;A HREF=\"photo.html\"&gt;&lt;IMG SRC=\"image.jpg\"&gt;&lt;/A&gt;</code></li>\n                    <li><strong>External Website Link:</strong> <code>&lt;A HREF=\"https://ankitlamichhane.com.np\"&gt;Visit Site&lt;/A&gt;</code></li>\n                    <li><strong>Email Link:</strong> <code>&lt;A HREF=\"mailto:ankit@example.com\"&gt;Send Email&lt;/A&gt;</code></li>\n                    <li><strong>Internal Section Bookmark:</strong> <code>&lt;A HREF=\"#top\"&gt;Go to Top&lt;/A&gt;</code></li>\n                  </ul>\n                </div>\n              </div>\n\n              <h3>4. True or False Questions (a to j)</h3>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">a. HTML is a markup language that is used to develop web pages.</div><div class=\"qa-card-a\"><strong>TRUE</strong></div></div>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">b. Tim Berners Lee is known as the father of Web.</div><div class=\"qa-card-a\"><strong>TRUE</strong></div></div>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">c. The HTML tags are the commands in HTML.</div><div class=\"qa-card-a\"><strong>TRUE</strong></div></div>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">d. An empty tag has both starting and end tags.</div><div class=\"qa-card-a\"><strong>FALSE</strong> <em>(An empty tag has only a starting tag.)</em></div></div>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">e. In a web page, the &lt;BODY&gt; tag can be used more than once.</div><div class=\"qa-card-a\"><strong>FALSE</strong> <em>(The &lt;BODY&gt; tag can be used only once per HTML document.)</em></div></div>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">f. An HTML document file has .HTM extension.</div><div class=\"qa-card-a\"><strong>TRUE</strong></div></div>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">g. The six different levels of headings can be created by using Heading Tag.</div><div class=\"qa-card-a\"><strong>TRUE</strong></div></div>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">h. The &lt;BR&gt; tag is stand-alone tag so it does not require the closing tag &lt;/BR&gt;.</div><div class=\"qa-card-a\"><strong>TRUE</strong></div></div>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">i. The &lt;IMAGE&gt; tag inserts a picture in a web page.</div><div class=\"qa-card-a\"><strong>FALSE</strong> <em>(The correct tag name for inserting an image is &lt;IMG&gt;, not &lt;IMAGE&gt;.)</em></div></div>\n              <div class=\"qa-card\"><div class=\"qa-card-q\">j. The COLS attribute of the &lt;FRAMESET&gt; tag splits the window into horizontal sections.</div><div class=\"qa-card-a\"><strong>FALSE</strong> <em>(The COLS attribute splits into vertical columns; ROWS splits into horizontal sections.)</em></div></div>\n\n              <h3>5. Fill in the Blanks (a to g)</h3>\n              <p><strong>a.</strong> Every HTML document should begin with a <u>&lt;HTML&gt;</u> tag.</p>\n              <p><strong>b.</strong> An HTML document is composed of <u>HTML elements</u>.</p>\n              <p><strong>c.</strong> A container tag has <u>starting</u> and <u>closing</u> tags.</p>\n              <p><strong>d.</strong> The <u>attribute</u> of an element describes additional features of the element.</p>\n              <p><strong>e.</strong> The &lt;TITLE&gt; tag is nested inside the <u>&lt;HEAD&gt;</u> tag.</p>\n              <p><strong>f.</strong> The paragraph can be aligned by using the <u>ALIGN</u> attribute.</p>\n              <p><strong>g.</strong> There are <u>six (6)</u> different levels of headings.</p>\n\n              <h3>6. Uses and Syntaxes of HTML Tags</h3>\n              <div class=\"table-responsive\">\n                <table class=\"notes-table\">\n                  <thead>\n                    <tr><th>Tag</th><th>Use / Function</th><th>Syntax Example</th></tr>\n                  </thead>\n                  <tbody>\n                    <tr><td><code>&lt;BODY&gt;</code></td><td>Encloses all visible content of web page</td><td><code>&lt;BODY BGCOLOR=\"Yellow\" TEXT=\"Black\"&gt;...&lt;/BODY&gt;</code></td></tr>\n                    <tr><td><code>&lt;Hn&gt;</code></td><td>Creates heading levels 1 to 6</td><td><code>&lt;H1 ALIGN=\"Center\"&gt;Heading Text&lt;/H1&gt;</code></td></tr>\n                    <tr><td><code>&lt;P&gt;</code></td><td>Creates a formatted paragraph</td><td><code>&lt;P ALIGN=\"Justify\"&gt;Paragraph text...&lt;/P&gt;</code></td></tr>\n                    <tr><td><code>&lt;FONT&gt;</code></td><td>Sets font color, size and face</td><td><code>&lt;FONT COLOR=\"Red\" SIZE=\"5\" FACE=\"Arial\"&gt;Text&lt;/FONT&gt;</code></td></tr>\n                    <tr><td><code>&lt;IMG&gt;</code></td><td>Inserts an inline image</td><td><code>&lt;IMG SRC=\"image.jpg\" WIDTH=\"100\" ALT=\"Photo\"&gt;</code></td></tr>\n                    <tr><td><code>&lt;A&gt;</code></td><td>Creates a hyperlink to another page/site</td><td><code>&lt;A HREF=\"page.html\"&gt;Click Here&lt;/A&gt;</code></td></tr>\n                  </tbody>\n                </table>\n              </div>\n\n              <h3>7 to 16. HTML Programming Solutions (Textbook Problems)</h3>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">7. Write HTML code to prepare a web page to describe about your school.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;About My School&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;BODY BGCOLOR=\"LightYellow\" TEXT=\"DarkSlateGray\"&gt;\n  &lt;H1 ALIGN=\"CENTER\"&gt;Sun Shine Secondary School&lt;/H1&gt;&lt;HR&gt;\n  &lt;P ALIGN=\"JUSTIFY\"&gt;\n    Sun Shine Secondary School is one of the premier educational institutions located in Udayapur, Nepal.\n    It provides quality education with modern computer labs, science facilities, and experienced teachers.\n  &lt;/P&gt;\n  &lt;H3&gt;Key Features:&lt;/H3&gt;\n  &lt;UL&gt;\n    &lt;LI&gt;Modern Multimedia Computer Lab&lt;/LI&gt;\n    &lt;LI&gt;Well-equipped Science Laboratory&lt;/LI&gt;\n    &lt;LI&gt;Spacious Sports Ground and Library&lt;/LI&gt;\n  &lt;/UL&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">8. Write HTML code to prepare a web page to describe about Dashain festival.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;Dashain Festival&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;BODY BGCOLOR=\"Linen\" TEXT=\"Maroon\"&gt;\n  &lt;H1 ALIGN=\"CENTER\"&gt;Dashain Festival of Nepal&lt;/H1&gt;&lt;HR&gt;\n  &lt;P ALIGN=\"JUSTIFY\"&gt;\n    Dashain is the longest and most important festival of Nepal. According to Hindu mythology,\n    Goddess Durga conquered evil forces on Dashain day.\n  &lt;/P&gt;\n  &lt;P&gt;\n    The final 10th day is celebrated as &lt;B&gt;Tika&lt;/B&gt;, where elders put Tika and Jamara on younger relatives and offer blessings.\n  &lt;/P&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">9. Write HTML code to prepare a web page to describe about Tihar and Chhat festivals.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;Tihar &amp; Chhath Festivals&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;BODY BGCOLOR=\"LightCyan\" TEXT=\"DarkBlue\"&gt;\n  &lt;H1 ALIGN=\"CENTER\"&gt;Tihar and Chhath Festivals&lt;/H1&gt;&lt;HR&gt;\n  &lt;H2&gt;1. Tihar (Festival of Lights)&lt;/H2&gt;\n  &lt;P&gt;Tihar is the festival of lights where people worship Crow, Dog, Cow, Ox, and Goddess Laxmi.&lt;/P&gt;\n  &lt;H2&gt;2. Chhath Festival&lt;/H2&gt;\n  &lt;P&gt;Chhath is celebrated by worshipping the Sun God (Surya Dev) at river banks and ponds.&lt;/P&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">10. Write HTML code to prepare a web page to describe the beautiful places of Nepal.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;Beautiful Places of Nepal&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;BODY BGCOLOR=\"Ivory\" TEXT=\"DarkGreen\"&gt;\n  &lt;H1 ALIGN=\"CENTER\"&gt;Beautiful Places of Nepal&lt;/H1&gt;&lt;HR&gt;\n  &lt;H2&gt;1. Pokhara Valley&lt;/H2&gt;\n  &lt;P&gt;Famous for Fewa Lake and breathtaking views of Annapurna mountain range.&lt;/P&gt;\n  &lt;H2&gt;2. Chitwan National Park&lt;/H2&gt;\n  &lt;P&gt;Famous for one-horned rhinoceros, Bengal tigers, and jungle safari.&lt;/P&gt;\n  &lt;H2&gt;3. Mount Everest (Sagarmatha)&lt;/H2&gt;\n  &lt;P&gt;The highest peak in the world (8,848.86 meters).&lt;/P&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">11. Write HTML code to prepare a web page having hyperlinks and images.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;Hyperlinks and Images Demo&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;BODY&gt;\n  &lt;H1&gt;Web Page with Images and Links&lt;/H1&gt;\n  &lt;IMG SRC=\"pokhara.jpg\" WIDTH=\"300\" HEIGHT=\"200\" ALT=\"Pokhara Lake\"&gt;&lt;BR&gt;&lt;BR&gt;\n  &lt;A HREF=\"http://csnotes.ankitlamichhane.com.np\"&gt;Visit CS Notes Portal&lt;/A&gt;&lt;BR&gt;\n  &lt;A HREF=\"about.html\"&gt;Read About Teacher&lt;/A&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">12. Write HTML code to prepare a web page that provides information about 'POKHARA VALLEY' with marquee text, hyperlinks and images.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;Pokhara Valley Tourism&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;BODY BGCOLOR=\"AliceBlue\"&gt;\n  &lt;MARQUEE BEHAVIOR=\"SCROLL\" DIRECTION=\"LEFT\" BGCOLOR=\"Navy\" COLOR=\"White\"&gt;\n    &lt;FONT COLOR=\"Yellow\" SIZE=\"5\"&gt;Welcome to Pokhara Valley &mdash; The Tourism Capital of Nepal!&lt;/FONT&gt;\n  &lt;/MARQUEE&gt;\n  &lt;H1 ALIGN=\"CENTER\"&gt;POKHARA VALLEY&lt;/H1&gt;&lt;HR&gt;\n  &lt;P ALIGN=\"JUSTIFY\"&gt;\n    Pokhara is a beautiful city in central Nepal, renowned for its serene lakes, caves, and mountain panoramas.\n  &lt;/P&gt;\n  &lt;IMG SRC=\"fewa_lake.jpg\" WIDTH=\"350\" HEIGHT=\"220\" ALT=\"Fewa Lake Pokhara\"&gt;&lt;BR&gt;&lt;BR&gt;\n  &lt;A HREF=\"https://ankitlamichhane.com.np\"&gt;Learn More Tourism Information&lt;/A&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">13. Write HTML code to prepare a web page having a table.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;Student Marks Table&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;BODY&gt;\n  &lt;H2 ALIGN=\"CENTER\"&gt;Class 8 Marksheet&lt;/H2&gt;\n  &lt;TABLE BORDER=\"1\" ALIGN=\"CENTER\" CELLPADDING=\"8\" CELLSPACING=\"0\" BGCOLOR=\"LightYellow\"&gt;\n    &lt;CAPTION&gt;&lt;B&gt;Final Exam Results&lt;/B&gt;&lt;/CAPTION&gt;\n    &lt;TR BGCOLOR=\"LightSteelBlue\"&gt;\n      &lt;TH&gt;Roll No.&lt;/TH&gt;&lt;TH&gt;Student Name&lt;/TH&gt;&lt;TH&gt;Computer Science&lt;/TH&gt;&lt;TH&gt;Status&lt;/TH&gt;\n    &lt;/TR&gt;\n    &lt;TR&gt;&lt;TD&gt;1&lt;/TD&gt;&lt;TD&gt;Anjila Gurung&lt;/TD&gt;&lt;TD&gt;98&lt;/TD&gt;&lt;TD&gt;Pass&lt;/TD&gt;&lt;/TR&gt;\n    &lt;TR&gt;&lt;TD&gt;2&lt;/TD&gt;&lt;TD&gt;Amit Thapa&lt;/TD&gt;&lt;TD&gt;78&lt;/TD&gt;&lt;TD&gt;Pass&lt;/TD&gt;&lt;/TR&gt;\n  &lt;/TABLE&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">14. Write HTML code to prepare a web page having images, links to describe about the Baishakh 12, 2072 B. S. Earthquake.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;Nepal Earthquake 2072&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;BODY BGCOLOR=\"MistyRose\"&gt;\n  &lt;H1 ALIGN=\"CENTER\"&gt;Baishakh 12, 2072 B.S. Nepal Earthquake&lt;/H1&gt;&lt;HR&gt;\n  &lt;P ALIGN=\"JUSTIFY\"&gt;\n    On April 25, 2015 (Baishakh 12, 2072 B.S.), a massive 7.8 magnitude earthquake struck Nepal with epicenter in Gorkha district.\n  &lt;/P&gt;\n  &lt;IMG SRC=\"earthquake_memorial.jpg\" WIDTH=\"300\" ALT=\"Earthquake Memorial\"&gt;&lt;BR&gt;&lt;BR&gt;\n  &lt;A HREF=\"http://csnotes.ankitlamichhane.com.np\"&gt;Read More Safety Notes&lt;/A&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">15. Write HTML code to prepare a web page having two horizontal frames. The upper horizontal frame contains the hyperlinks and the bottom frame displays the linked pages.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;!------------ Main Index Frameset File (index.html) ------------&gt;\n&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;Two Horizontal Frames Web Page&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;FRAMESET ROWS=\"30%,70%\"&gt;\n  &lt;FRAME NAME=\"TOP_FRAME\" SRC=\"top_links.html\"&gt;\n  &lt;FRAME NAME=\"BOTTOM_FRAME\" SRC=\"welcome.html\"&gt;\n&lt;/FRAMESET&gt;\n&lt;/HTML&gt;\n\n&lt;!------------ Top Links File (top_links.html) ------------&gt;\n&lt;HTML&gt;\n&lt;BODY BGCOLOR=\"LightGrey\"&gt;\n  &lt;H3&gt;Navigation Menu:&lt;/H3&gt;\n  &lt;A HREF=\"school.html\" TARGET=\"BOTTOM_FRAME\"&gt;Our School&lt;/A&gt; | \n  &lt;A HREF=\"dashain.html\" TARGET=\"BOTTOM_FRAME\"&gt;Dashain Festival&lt;/A&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n\n              <div class=\"qa-card\">\n                <div class=\"qa-card-q\">16. Write HTML code to prepare a web page having two vertical frames. The left side frame should contain the hyperlinks and the right side frame displays the linked pages.</div>\n                <div class=\"qa-card-a\">\n                  <pre style=\"background:#0f172a; color:#f8fafc; padding:1rem; border-radius:6px; overflow-x:auto;\">&lt;!------------ Main Index Frameset File (vertical_index.html) ------------&gt;\n&lt;HTML&gt;\n&lt;HEAD&gt;&lt;TITLE&gt;Two Vertical Frames Web Page&lt;/TITLE&gt;&lt;/HEAD&gt;\n&lt;FRAMESET COLS=\"25%,75%\"&gt;\n  &lt;FRAME NAME=\"LEFT_FRAME\" SRC=\"left_menu.html\"&gt;\n  &lt;FRAME NAME=\"RIGHT_FRAME\" SRC=\"home_content.html\"&gt;\n&lt;/FRAMESET&gt;\n&lt;/HTML&gt;\n\n&lt;!------------ Left Menu File (left_menu.html) ------------&gt;\n&lt;HTML&gt;\n&lt;BODY BGCOLOR=\"LightYellow\"&gt;\n  &lt;H3&gt;Menu Links&lt;/H3&gt;\n  &lt;A HREF=\"practical1.html\" TARGET=\"RIGHT_FRAME\"&gt;Practical 1&lt;/A&gt;&lt;BR&gt;&lt;BR&gt;\n  &lt;A HREF=\"practical2.html\" TARGET=\"RIGHT_FRAME\"&gt;Practical 2&lt;/A&gt;\n&lt;/BODY&gt;\n&lt;/HTML&gt;</pre>\n                </div>\n              </div>\n            "
@@ -1504,15 +1478,877 @@ const notesData = {
       {
         "id": "class8-cs-ch17",
         "chapterNumber": 17,
-        "title": "Programming Language-Python",
+        "title": "Programming Language (Python)",
         "subject": "Computer Science",
         "className": "Class 8",
-        "updated": "2026-09-03",
-        "summary": "Python syntax, variables, data types, input/output, simple programs.",
+        "updated": "2026-12-20",
+        "author": "Prepared by ER. Ankit Lamichhane &mdash; Book 8, Chapter 17",
+        "summary": "Interactive PowerPoint presentation and complete Grade 8 textbook exercise solutions covering Python basics, interactive & script mode, tokens, variables, operators, input/output, type conversion, conditional statements, and loops.",
+        "pptxDocument": {
+          "heading": "Chapter 17 – Programming Language (Python)",
+          "sectionTitle": "Embedded Presentation – Complete Learning Materials",
+          "src": "assets/images/class 8 chapter 17/Python_Chapter17_Class8_final.pptx",
+          "publicBaseUrl": "https://csnotes.ankitlamichhane.com.np/",
+          "downloadName": "Python_Chapter17_Class8_final.pptx"
+        },
         "topics": [
           {
-            "title": "1. Introduction",
-            "content": "<p>Notes for Class 8 Chapter 17 will be added soon. [Add your notes here]</p>"
+            "title": "Textbook Exercise Solutions &mdash; Chapter 17 (Programming Language - Python)",
+            "content": `
+        <h2>Innovative Computer Science &mdash; Book 8, Chapter 17 Complete Exercise Solutions</h2>
+
+        <h3>1. Answer the Following Questions (a to t)</h3>
+
+        <div class="qa-card">
+          <div class="qa-card-q">a. What is Python?</div>
+          <div class="qa-card-a"><strong>Answer:</strong> Python is a high-level, open-source, interpreted, general-purpose programming language. It was developed by Guido van Rossum in 1991 and is managed by the Python Software Foundation. It uses simple, English-like syntax that is easy to learn and write.</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">b. List any four features of Python.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> Four features of Python are:
+            <ol>
+              <li><strong>Easy to Learn:</strong> It has simple, English-like syntax and uses operators similar to mathematics.</li>
+              <li><strong>Open Source:</strong> It is free to download, use, and distribute, and is managed by a community of developers.</li>
+              <li><strong>Interpreted Language:</strong> It translates and executes instructions line by line and stops when an error occurs.</li>
+              <li><strong>Portable &amp; Dynamically Typed:</strong> It runs on Windows, Linux, Mac OS, and UNIX, and there is no need to declare variable data types beforehand.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">c. List the difference between Interactive and script mode in Python.</div>
+          <div class="qa-card-a">
+            <div class="table-responsive">
+              <table class="notes-table">
+                <thead>
+                  <tr><th>Feature</th><th>Interactive Mode</th><th>Script Mode</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>How it works</strong></td><td>Each statement runs immediately after pressing Enter at the <code>&gt;&gt;&gt;</code> prompt.</td><td>A sequence of instructions is written in a file and run together.</td></tr>
+                  <tr><td><strong>Saving</strong></td><td>Code cannot be saved for future use; it must be retyped.</td><td>Code is saved permanently as a file with the <code>.py</code> extension.</td></tr>
+                  <tr><td><strong>Use</strong></td><td>Best for testing a single expression or statement quickly.</td><td>Best for writing and running complete programs.</td></tr>
+                  <tr><td><strong>Execution</strong></td><td>Shows the output immediately after each line.</td><td>The interpreter executes the saved program statements one by one.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">d. What is an IDE? List any two IDE for Python.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> An <strong>IDE (Integrated Development Environment)</strong> is software that lets you write, run, test, and debug code in one place, with helpful features like syntax highlighting and auto-completion.<br><em>Two IDEs for Python:</em> <strong>IDLE</strong> and <strong>VS Code</strong> (others include PyScripter, PyCharm, and Spyder).</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">e. What is a Keyword? Can a keyword be used as a variable?</div>
+          <div class="qa-card-a"><strong>Answer:</strong> A <strong>keyword</strong> (reserved word) is a word that has a special predefined meaning in Python (such as <code>if</code>, <code>else</code>, <code>for</code>, <code>while</code>, <code>True</code>, <code>False</code>).<br><strong>No</strong>, a keyword cannot be used as a variable name or identifier.</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">f. What is an identifier? List the rules for creating an identifier.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> An <strong>identifier</strong> is a name given to a variable, function, class, module, list, or any other object in Python.
+            <p><strong>Rules for creating an identifier:</strong></p>
+            <ol>
+              <li>It can contain letters (<code>a-z</code>, <code>A-Z</code>), digits (<code>0-9</code>), and the underscore (<code>_</code>).</li>
+              <li>It must begin with an alphabet or an underscore (never a digit).</li>
+              <li>A Python keyword cannot be used as an identifier.</li>
+              <li>Special symbols (like <code>@</code>, <code>$</code>, <code>.</code>) and spaces are not allowed.</li>
+              <li>Identifiers are case-sensitive (e.g., <code>Naam</code> and <code>naam</code> are different) and can be of any length.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">g. What is literal in Python? List the different types of literals in Python.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> A <strong>literal</strong> is a fixed data value used directly in a Python program.
+            <p><strong>Types of literals in Python:</strong></p>
+            <ol>
+              <li>String literal (e.g., <code>"Pokhara"</code>)</li>
+              <li>Numeric literal &mdash; Integer (<code>8</code>), Float (<code>7.25</code>), Complex (<code>3+2j</code>)</li>
+              <li>Boolean literal (<code>True</code>, <code>False</code>)</li>
+              <li>Special literal (<code>None</code>)</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">h. Define string literal and numeric literal.</div>
+          <div class="qa-card-a"><strong>Answer:</strong>
+            <ul>
+              <li><strong>String Literal:</strong> Text or characters enclosed in single quotes (<code>'...'</code>), double quotes (<code>"..."</code>), or triple quotes. Example: <code>'Pokhara'</code>, <code>"Shyam Thapa"</code>.</li>
+              <li><strong>Numeric Literal:</strong> Constant number values used in calculations. They include <strong>Integer</strong> (whole numbers like <code>8</code>, <code>425</code>), <strong>Float</strong> (decimal numbers like <code>7.25</code>), and <strong>Complex</strong> numbers (like <code>3+2j</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">i. What is a variable in Python? Write the rules for naming variables.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> A <strong>variable</strong> is a named memory location in RAM used to store data temporarily while a program is running.
+            <p><strong>Rules for naming variables:</strong></p>
+            <ol>
+              <li>A variable name must start with a letter (<code>a-z</code>, <code>A-Z</code>) or an underscore (<code>_</code>).</li>
+              <li>It cannot start with a digit (e.g., <code>2nd_number</code> is invalid).</li>
+              <li>It can only contain letters, digits, and underscores &mdash; no spaces or special symbols.</li>
+              <li>Keywords cannot be used as variable names.</li>
+              <li>Variable names are case-sensitive (<code>Age</code> and <code>age</code> are different).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">j. What is an operator in Python? List the different operators used in Python.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> An <strong>operator</strong> is a special symbol that performs arithmetic, comparison, logical, or assignment operations on values or variables (operands).
+            <p><strong>Different operators used in Python:</strong></p>
+            <ol>
+              <li>Arithmetic Operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>**</code>, <code>%</code>)</li>
+              <li>Relational (Comparison) Operators (<code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>)</li>
+              <li>Logical Operators (<code>and</code>, <code>or</code>, <code>not</code>)</li>
+              <li>Assignment Operators (<code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>**=</code>)</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">k. What is relational operator? List any four relational operators in Python.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> A <strong>relational operator</strong> compares two values of the same type and returns a Boolean result (<code>True</code> or <code>False</code>).
+            <p><strong>Four relational operators:</strong> <code>==</code> (equal to), <code>&gt;</code> (greater than), <code>&lt;</code> (less than), and <code>!=</code> (not equal to). (Also <code>&gt;=</code> and <code>&lt;=</code>.)</p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">l. What is logical operator? List the logical operator used in Python.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> A <strong>logical operator</strong> combines relational expressions and returns <code>True</code> or <code>False</code>. They must always be written in lowercase.<br><strong>Logical operators in Python:</strong> <code>and</code>, <code>or</code>, and <code>not</code>.</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">m. What is and operator? Write the truth table of and operator.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> The <code>and</code> operator returns <code>True</code> only when <strong>both</strong> conditions are <code>True</code>; otherwise it returns <code>False</code>.
+            <div class="table-responsive" style="margin-top: 0.5rem;">
+              <table class="notes-table">
+                <thead>
+                  <tr><th>P</th><th>Q</th><th>P and Q</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>False</td><td>True</td><td>False</td></tr>
+                  <tr><td>True</td><td>False</td><td>False</td></tr>
+                  <tr><td>False</td><td>False</td><td>False</td></tr>
+                  <tr><td>True</td><td>True</td><td><strong>True</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">n. What is or operator? Write the truth table of or operator.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> The <code>or</code> operator returns <code>True</code> when <strong>any one</strong> (or both) of the conditions is <code>True</code>; it returns <code>False</code> only when both are <code>False</code>.
+            <div class="table-responsive" style="margin-top: 0.5rem;">
+              <table class="notes-table">
+                <thead>
+                  <tr><th>A</th><th>B</th><th>A or B</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>False</td><td>True</td><td><strong>True</strong></td></tr>
+                  <tr><td>True</td><td>False</td><td><strong>True</strong></td></tr>
+                  <tr><td>True</td><td>True</td><td><strong>True</strong></td></tr>
+                  <tr><td>False</td><td>False</td><td>False</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">o. Write the use of print () and input () functions in Python.</div>
+          <div class="qa-card-a"><strong>Answer:</strong>
+            <ul>
+              <li><code>print()</code>: Displays output data (text, numbers, or variable values) on the screen.</li>
+              <li><code>input()</code>: Takes input from the user through the keyboard and always returns the entered value as a string (<code>str</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">p. Define implicit and explicit conversions.</div>
+          <div class="qa-card-a"><strong>Answer:</strong>
+            <ul>
+              <li><strong>Implicit Type Conversion:</strong> Python automatically converts a smaller data type to a wider data type (e.g., <code>int</code> to <code>float</code>) without losing data.</li>
+              <li><strong>Explicit Type Conversion (Type Casting):</strong> The programmer manually converts one data type into another using casting functions like <code>int()</code>, <code>float()</code>, and <code>str()</code>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">q. What is string formatting? List the format specifier for integer, float and string data types.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> <strong>String formatting</strong> is the method of inserting variables or values neatly inside a string to produce well-structured output (using <code>%</code> operator, <code>format()</code>, or f-strings).
+            <ul>
+              <li><strong>Integer:</strong> <code>%d</code></li>
+              <li><strong>Float:</strong> <code>%f</code> (or <code>%.nf</code> for <em>n</em> decimal places)</li>
+              <li><strong>String:</strong> <code>%s</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">r. What do you mean by flow of program?</div>
+          <div class="qa-card-a"><strong>Answer:</strong> <strong>Flow of program</strong> means the order in which statements in a program are executed by the Python interpreter. Normally code runs sequentially from top to bottom, which can be changed using conditional statements or loops.</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">s. What is conditional statement? Write the use of if statement in Python.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> A <strong>conditional statement</strong> is a decision-making statement that executes different blocks of code depending on whether a given condition is <code>True</code> or <code>False</code>.<br><strong>Use of <code>if</code> statement:</strong> The <code>if</code> statement tests a condition and runs its indented block of code only when that condition evaluates to <code>True</code>.</div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">t. What is iteration? List any two statements used for iteration.</div>
+          <div class="qa-card-a"><strong>Answer:</strong> <strong>Iteration</strong> is the process of repeating a block of code a fixed number of times or until a condition becomes false.<br><strong>Two statements used for iteration:</strong> <code>for</code> loop and <code>while</code> loop.</div>
+        </div>
+
+        <h3>2. Choose the Correct Option (a to n)</h3>
+
+        <div class="qa-card">
+          <div class="qa-card-q">a. Which of the following is a string?</div>
+          <div class="qa-card-a">
+            <p>i. Hello! &nbsp;&nbsp; ii. 29 &nbsp;&nbsp; iii. '7 days'</p>
+            <p><strong>Correct Answer: iii. '7 days'</strong> <em>(Strings must be enclosed in quotes.)</em></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">b. Which line of code assigns a string to the variable email?</div>
+          <div class="qa-card-a">
+            <p>i. <code>saroj@gmail.com</code> &nbsp;&nbsp; ii. <code>"email = saroj@gmail.com"</code> &nbsp;&nbsp; iii. <code>email = "saroj@gmail.com"</code></p>
+            <p><strong>Correct Answer: iii. <code>email = "saroj@gmail.com"</code></strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">c. Which is a valid string?</div>
+          <div class="qa-card-a">
+            <p>i. <code>I know you'll answer correctly!</code> &nbsp;&nbsp; ii. <code>'I know you'll answer correctly!'</code> &nbsp;&nbsp; iii. <code>"I know you'll answer correctly!"</code></p>
+            <p><strong>Correct Answer: iii. <code>"I know you'll answer correctly!"</code></strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">d. Which is a valid string?</div>
+          <div class="qa-card-a">
+            <p>i. <code>You say "Please" to be polite</code> &nbsp;&nbsp; ii. <code>"You say "Please" to be polite"</code> &nbsp;&nbsp; iii. <code>'You say "Please" to be polite'</code></p>
+            <p><strong>Correct Answer: iii. <code>'You say "Please" to be polite'</code></strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">e. Why is 2nd_number not a valid variable name?</div>
+          <div class="qa-card-a">
+            <p>i. contains an underscore &nbsp;&nbsp; ii. starts with a digit &nbsp;&nbsp; iii. is a keyword</p>
+            <p><strong>Correct Answer: ii. starts with a digit</strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">f. Which line of code correctly retrieves the value of the variable, city, after the following assignment? <code>city = "Bhaktapur"</code></div>
+          <div class="qa-card-a">
+            <p>i. <code>print("In which city do you live?")</code> &nbsp;&nbsp; ii. <code>city = "Bhaktapur"</code> &nbsp;&nbsp; iii. <code>print("The city where you live is", city)</code></p>
+            <p><strong>Correct Answer: iii. <code>print("The city where you live is", city)</code></strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">g. Which program stores and retrieves a variable correctly?</div>
+          <div class="qa-card-a">
+            <p>i. <code>print("Total =", total)</code> then <code>total = 6</code> &nbsp;&nbsp; ii. <code>total = 6</code> then <code>print("Total =", total)</code> &nbsp;&nbsp; iii. <code>print("Total =", total)</code></p>
+            <p><strong>Correct Answer: ii. <code>total = 6</code> / <code>print("Total =", total)</code></strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">h. Which is the assignment operator?</div>
+          <div class="qa-card-a">
+            <p>i. <code>:</code> &nbsp;&nbsp; ii. <code>==</code> &nbsp;&nbsp; iii. <code>=</code></p>
+            <p><strong>Correct Answer: iii. <code>=</code></strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">i. Which is a valid assignment?</div>
+          <div class="qa-card-a">
+            <p>i. <code>number = 45.25</code> &nbsp;&nbsp; ii. <code>98.5 = number</code> &nbsp;&nbsp; iii. <code>number - 23.2</code></p>
+            <p><strong>Correct Answer: i. <code>number = 45.25</code></strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">j. Which line of code correctly obtains and stores user input?</div>
+          <div class="qa-card-a">
+            <p>i. <code>input()</code> &nbsp;&nbsp; ii. <code>name = input</code> &nbsp;&nbsp; iii. <code>name = input()</code></p>
+            <p><strong>Correct Answer: iii. <code>name = input()</code></strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">k. Someone named Janaki enters her name when prompted with <code>print("Please enter your name: ")</code> and <code>name = input()</code>. What is displayed by <code>print("You entered:", name)</code>?</div>
+          <div class="qa-card-a">
+            <p>i. You entered: name &nbsp;&nbsp; ii. You entered: Janaki &nbsp;&nbsp; iii. You entered: , Janaki</p>
+            <p><strong>Correct Answer: ii. You entered: Janaki</strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">l. What is the output if the user enters 'six' as the input? <code>number = input("Please enter a number:")</code> / <code>print("Value =", number)</code></div>
+          <div class="qa-card-a">
+            <p>i. Value = six &nbsp;&nbsp; ii. Value = 6 &nbsp;&nbsp; iii. Value = number</p>
+            <p><strong>Correct Answer: i. Value = six</strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">m. The main purpose of writing comments is to ....................</div>
+          <div class="qa-card-a">
+            <p>i. avoid writing syntax errors &nbsp;&nbsp; ii. explain what the code does &nbsp;&nbsp; iii. make the code run faster</p>
+            <p><strong>Correct Answer: ii. explain what the code does</strong></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">n. Which symbol is used for comments in Python?</div>
+          <div class="qa-card-a">
+            <p>i. <code>#</code> &nbsp;&nbsp; ii. <code>/*</code> &nbsp;&nbsp; iii. <code>//</code></p>
+            <p><strong>Correct Answer: i. <code>#</code></strong></p>
+          </div>
+        </div>
+
+        <h3>3. Debug the Following Programs (a to d)</h3>
+
+        <div class="qa-card">
+          <div class="qa-card-q">a. # program to display odd or even.</div>
+          <div class="qa-card-a">
+            <p><strong>Errors found:</strong> <code>N/2</code> gives quotient instead of remainder <code>N % 2</code>; <code>if (R=1):</code> uses <code>=</code> instead of <code>==</code> and even numbers have remainder <code>0</code>; missing indentation under <code>if</code> and <code>else</code>; <code>elif</code> has no condition and should be <code>else:</code>.</p>
+            <pre><code># program to display odd or even.
+N = 10
+R = N % 2
+if R == 0:
+    print("%d is even." % N)
+else:
+    print("%d is odd." % N)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">b. # greatest among any three numbers</div>
+          <div class="qa-card-a">
+            <p><strong>Errors found:</strong> Missing closing parenthesis <code>)</code> in all three <code>int(input(...))</code> lines; wrong comparison chain <code>A &gt; B &gt; C</code> instead of <code>A &gt; B and A &gt; C</code>; <code>else B&gt;C&gt;A :</code> should be <code>elif B &gt; A and B &gt; C:</code>; final <code>elif</code> should be <code>else:</code>; missing closing quote <code>"</code> and <code>%</code> in the last <code>print</code> (and <code>%d</code> should be used for integer <code>C</code>).</p>
+            <pre><code># greatest among any three numbers
+A = int(input("Enter first number: "))
+B = int(input("Enter second number: "))
+C = int(input("Enter third number: "))
+if A &gt; B and A &gt; C:
+    print("{} is the greatest number.".format(A))
+elif B &gt; A and B &gt; C:
+    print("{} is the greatest number.".format(B))
+else:
+    print("%d is the greatest number." % C)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">c. # displays numbers from 20 to 1.</div>
+          <div class="qa-card-a">
+            <p><strong>Errors found:</strong> <code>range(20, 1, 1)</code> tries to step forward by <code>+1</code> from 20 to 1, so it prints nothing; to count down to 1, use <code>range(20, 0, -1)</code> and indent <code>print(P)</code>.</p>
+            <pre><code># displays numbers from 20 to 1.
+for P in range(20, 0, -1):
+    print(P)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">d. # Program to display square of numbers from 1 to 8.</div>
+          <div class="qa-card-a">
+            <p><strong>Errors found:</strong> Words <code>One, Eight, One</code> are not valid numbers (and stopping at 8 would stop at 7, so use <code>range(1, 9, 1)</code>); <code>print(P, P)</code> prints <code>P</code> twice instead of its square <code>P * P</code>; <code>print</code> must be indented.</p>
+            <pre><code># Program to display square of numbers from 1 to 8.
+for P in range(1, 9, 1):
+    print(P, P * P)</code></pre>
+          </div>
+        </div>
+
+        <h3>4. Write the Output of the Following Programs (a to d)</h3>
+
+        <div class="qa-card">
+          <div class="qa-card-q">a. Celsius = -40 / Fahrenheit = 9 * Celsius / 5 + 32</div>
+          <div class="qa-card-a">
+            <p><strong>Output:</strong></p>
+            <pre><code>Temperature in Celsius is  -40
+Temperature in Fahrenheit is  -40.0</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">b. N=40 / if (N&gt;=35 and N&lt;=100): print("You are pass") else print("You are failed")</div>
+          <div class="qa-card-a">
+            <p><strong>Output:</strong></p>
+            <pre><code>You are pass</code></pre>
+            <p><em>(Note: In the textbook print, the colon <code>:</code> after <code>else</code> is missing; adding <code>else:</code> gives <code>You are pass</code> because <code>40 &gt;= 35 and 40 &lt;= 100</code> is True.)</em></p>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">c. for x in range(1, 9+2, 2): print(x)</div>
+          <div class="qa-card-a">
+            <p><strong>Output:</strong></p>
+            <pre><code>1
+3
+5
+7
+9</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">d. m='I want to be a programmer' / for x in range(4): print(m)</div>
+          <div class="qa-card-a">
+            <p><strong>Output:</strong></p>
+            <pre><code>I want to be a programmer
+I want to be a programmer
+I want to be a programmer
+I want to be a programmer</code></pre>
+          </div>
+        </div>
+
+        <h3>5. Write the Following Programs in Python (a to q)</h3>
+
+        <div class="qa-card">
+          <div class="qa-card-q">a. Write a program to add 25 &amp; 30 and display their sum.</div>
+          <div class="qa-card-a">
+            <pre><code># Sum of 25 and 30
+a = 25
+b = 30
+sum = a + b
+print("Sum =", sum)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">b. Write a program to display the perimeter of a rectangle.</div>
+          <div class="qa-card-a">
+            <pre><code># Perimeter of a rectangle
+L = float(input("Enter length: "))
+B = float(input("Enter breadth: "))
+P = 2 * (L + B)
+print("Perimeter of a rectangle =", P)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">c. Write a program to display area of a circle.</div>
+          <div class="qa-card-a">
+            <pre><code># Area of a circle
+r = float(input("Enter radius: "))
+area = 3.14 * r * r
+print("Area of circle =", area)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">d. Write a program to display the simple interest.</div>
+          <div class="qa-card-a">
+            <pre><code># Simple Interest
+P = float(input("Enter principal: "))
+T = float(input("Enter time (years): "))
+R = float(input("Enter rate (%): "))
+SI = (P * T * R) / 100
+print("Simple Interest =", SI)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">e. Write a program to display the average of any three numbers.</div>
+          <div class="qa-card-a">
+            <pre><code># Average of three numbers
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+c = float(input("Enter third number: "))
+avg = (a + b + c) / 3
+print("Average =", avg)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">f. Write a program that accepts two numbers and displays the smaller number.</div>
+          <div class="qa-card-a">
+            <pre><code># Smaller of two numbers
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+if a &lt; b:
+    print("Smaller number is:", a)
+elif b &lt; a:
+    print("Smaller number is:", b)
+else:
+    print("Both numbers are equal.")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">g. Write a program that asks a user to input a number greater than 25 and displays message as 'You are cleaver' if the user input correct number otherwise displays 'You are weak in math.'</div>
+          <div class="qa-card-a">
+            <pre><code># Check number greater than 25
+num = int(input("Enter a number greater than 25: "))
+if num &gt; 25:
+    print("You are cleaver")
+else:
+    print("You are weak in math.")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">h. Write a program that accepts a number and displays whether the number is completely divisible by 7 or not.</div>
+          <div class="qa-card-a">
+            <pre><code># Check divisibility by 7
+N = int(input("Enter a number: "))
+if N % 7 == 0:
+    print(N, "is completely divisible by 7.")
+else:
+    print(N, "is not divisible by 7.")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">i. Write a program that accepts a number and displays whether the number is factor of 30 or not.</div>
+          <div class="qa-card-a">
+            <pre><code># Check factor of 30
+N = int(input("Enter a number: "))
+if N != 0 and 30 % N == 0:
+    print(N, "is a factor of 30.")
+else:
+    print(N, "is not a factor of 30.")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">j. Write a program that accepts a number and displays whether a number odd or even.</div>
+          <div class="qa-card-a">
+            <pre><code># Check odd or even
+N = int(input("Enter a number: "))
+R = N % 2
+if R == 0:
+    print("{} is even.".format(N))
+else:
+    print("{} is odd.".format(N))</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">k. Write a program that asks a user to input cost price and selling price of a goods and calculates and displays the profit or loss.</div>
+          <div class="qa-card-a">
+            <pre><code># Profit or Loss
+cp = float(input("Enter cost price: "))
+sp = float(input("Enter selling price: "))
+if sp &gt; cp:
+    profit = sp - cp
+    print("Profit =", profit)
+elif cp &gt; sp:
+    loss = cp - sp
+    print("Loss =", loss)
+else:
+    print("No profit, no loss.")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">l. Write a program that accepts a number and displays whether number is positive, negative or zero.</div>
+          <div class="qa-card-a">
+            <pre><code># Positive, negative or zero
+N = int(input("Enter a number: "))
+if N &gt; 0:
+    print(N, "is positive.")
+elif N &lt; 0:
+    print(N, "is negative.")
+else:
+    print("The number is zero.")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">m. On the occasion of Dashain festival, the 'Lalitpur Bishal Bazar' has offered 15% discount on goods tag price if a customer purchased goods of more than Rs. 10000.00. Write a program that asks purchased amount and displays discount and net amount (i.e., Tag price - discount amount).</div>
+          <div class="qa-card-a">
+            <pre><code># Dashain discount calculation
+tag = float(input("Enter purchased amount (Rs.): "))
+if tag &gt; 10000:
+    discount = tag * 15 / 100
+else:
+    discount = 0
+net = tag - discount
+print("Discount amount = Rs.", discount)
+print("Net amount = Rs.", net)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">n. Write a program that accepts three numbers and displays the smallest number.</div>
+          <div class="qa-card-a">
+            <pre><code># Smallest among three numbers
+A = int(input("Enter first number: "))
+B = int(input("Enter second number: "))
+C = int(input("Enter third number: "))
+if A &lt; B and A &lt; C:
+    print("{} is the smallest number.".format(A))
+elif B &lt; A and B &lt; C:
+    print("{} is the smallest number.".format(B))
+else:
+    print("{} is the smallest number.".format(C))</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">o. Write a program that accepts three numbers and displays the greatest numbers.</div>
+          <div class="qa-card-a">
+            <pre><code># Greatest among three numbers
+A = int(input("Enter first number: "))
+B = int(input("Enter second number: "))
+C = int(input("Enter third number: "))
+if A &gt; B and A &gt; C:
+    print("{} is the greatest number.".format(A))
+elif B &gt; A and B &gt; C:
+    print("{} is the greatest number.".format(B))
+else:
+    print("{} is the greatest number.".format(C))</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">p. Write a program that asks to enter nationality and age of a person. This program displays 'you can vote' if the person is NEPALI and age more than 18.</div>
+          <div class="qa-card-a">
+            <pre><code># Voting eligibility check
+nationality = input("Enter nationality: ")
+age = int(input("Enter age: "))
+if nationality.upper() == "NEPALI" and age &gt; 18:
+    print("you can vote")
+else:
+    print("you cannot vote")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">q. Write a program that asks a user to input name and marks in English, Math and Science subjects and displays whether the student is eligible to take admission in a college or not. To get the admission a student must score more or equal to 40 in all the subjects.</div>
+          <div class="qa-card-a">
+            <pre><code># College admission eligibility
+name = input("Enter student name: ")
+eng = int(input("Enter English marks: "))
+math = int(input("Enter Math marks: "))
+sci = int(input("Enter Science marks: "))
+if eng &gt;= 40 and math &gt;= 40 and sci &gt;= 40:
+    print(name, "is eligible to take admission.")
+else:
+    print(name, "is not eligible to take admission.")</code></pre>
+          </div>
+        </div>
+
+        <h3>6. Write the Following Programs in Python (a to g)</h3>
+
+        <div class="qa-card">
+          <div class="qa-card-q">a. Write a program that asks a user to input a place name and displays the name five times.</div>
+          <div class="qa-card-a">
+            <pre><code># Display place name 5 times
+place = input("Enter a place name: ")
+for x in range(5):
+    print(place)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">b. Write a program that asks a user to input school name and displays the school name 15 times.</div>
+          <div class="qa-card-a">
+            <pre><code># Display school name 15 times
+school = input("Enter school name: ")
+for x in range(15):
+    print(school)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">c. Write a program that displays counting numbers from 1 to 20.</div>
+          <div class="qa-card-a">
+            <pre><code># Counting numbers from 1 to 20
+for x in range(1, 21):
+    print(x, end=" ")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">d. Write a program that displays even numbers from 6 to 30.</div>
+          <div class="qa-card-a">
+            <pre><code># Even numbers from 6 to 30
+for x in range(6, 31, 2):
+    print(x, end=" ")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">e. Write a program that displays odd numbers in descending order from 53 to 27.</div>
+          <div class="qa-card-a">
+            <pre><code># Odd numbers from 53 to 27
+for x in range(53, 26, -2):
+    print(x, end=" ")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">f. Write a program that displays sum of first ten counting numbers.</div>
+          <div class="qa-card-a">
+            <pre><code># Sum of first ten counting numbers
+SUM = 0
+for N in range(1, 11):
+    SUM = SUM + N
+print("Sum of first ten counting numbers is:", SUM)</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">g. Write programs to generate following number series (i to xi):</div>
+          <div class="qa-card-a">
+            <p><strong>i. 1, 4, 7, 10, ...... up to 12 terms.</strong></p>
+            <pre><code>N = 1
+for i in range(12):
+    print(N, end=" ")
+    N = N + 3</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>ii. 1, 4, 7, ........, 34.</strong></p>
+            <pre><code>for N in range(1, 35, 3):
+    print(N, end=" ")</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>iii. 3, 5, 7, ...... 25.</strong></p>
+            <pre><code>for N in range(3, 26, 2):
+    print(N, end=" ")</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>iv. 100, 90, 80, .... 10.</strong></p>
+            <pre><code>for N in range(100, 9, -10):
+    print(N, end=" ")</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>v. 1, 2, 4, 7, ...... up to 15 terms.</strong></p>
+            <pre><code>N = 1
+D = 1
+for i in range(15):
+    print(N, end=" ")
+    N = N + D
+    D = D + 1</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>vi. 3, 5, 8, 12, 17, ...... up to 15 terms.</strong></p>
+            <pre><code>N = 3
+D = 2
+for i in range(15):
+    print(N, end=" ")
+    N = N + D
+    D = D + 1</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>vii. 3, 5, 8, 13, .... up to 15 terms.</strong></p>
+            <pre><code>A = 3
+B = 5
+for i in range(15):
+    print(A, end=" ")
+    C = A + B
+    A = B
+    B = C</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>viii. 1, 4, 5, 9, 14, .... up to 16 terms.</strong></p>
+            <pre><code>A = 1
+B = 4
+for i in range(16):
+    print(A, end=" ")
+    C = A + B
+    A = B
+    B = C</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>ix. 50, 45, 40, ..............., 15</strong></p>
+            <pre><code>for N in range(50, 14, -5):
+    print(N, end=" ")</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>x. 1, 4, 9, 16, ..... , 100</strong></p>
+            <pre><code>for N in range(1, 11):
+    print(N * N, end=" ")</code></pre>
+
+            <p style="margin-top: 1rem;"><strong>xi. 81, 64, 49, 36, ........ , 4</strong></p>
+            <pre><code>for N in range(9, 1, -1):
+    print(N * N, end=" ")</code></pre>
+          </div>
+        </div>
+
+        <h3>Project Work (a and b)</h3>
+
+        <div class="qa-card">
+          <div class="qa-card-q">a. Prepare a Quiz program having at least 10 questions.</div>
+          <div class="qa-card-a">
+            <pre><code># Simple 10-Question Computer Quiz
+score = 0
+
+ans = input("1. Who developed Python? ")
+if ans.lower() == "guido van rossum":
+    score = score + 1
+
+ans = input("2. Which symbol is used for comments in Python? ")
+if ans == "#":
+    score = score + 1
+
+ans = input("3. What is the file extension of a Python script? ")
+if ans.lower() == ".py":
+    score = score + 1
+
+ans = input("4. Which function takes user input? ")
+if ans.lower() == "input()":
+    score = score + 1
+
+ans = input("5. Which function displays output on screen? ")
+if ans.lower() == "print()":
+    score = score + 1
+
+ans = input("6. What is the result of 3 ** 2? ")
+if ans == "9":
+    score = score + 1
+
+ans = input("7. What is the result of 7 % 5? ")
+if ans == "2":
+    score = score + 1
+
+ans = input("8. Which keyword starts a loop over a sequence? ")
+if ans.lower() == "for":
+    score = score + 1
+
+ans = input("9. Which operator checks if two values are equal? ")
+if ans == "==":
+    score = score + 1
+
+ans = input("10. What data type does input() always return? ")
+if ans.lower() == "str" or ans.lower() == "string":
+    score = score + 1
+
+print("Your total score is:", score, "out of 10")</code></pre>
+          </div>
+        </div>
+
+        <div class="qa-card">
+          <div class="qa-card-q">b. Prepare a conversion program that converts length in one measuring unit into another unit.</div>
+          <div class="qa-card-a">
+            <pre><code># Length Unit Conversion Program
+print("1. Centimeter to Meter")
+print("2. Meter to Centimeter")
+print("3. Meter to Kilometer")
+print("4. Kilometer to Meter")
+
+choice = int(input("Enter your choice (1-4): "))
+length = float(input("Enter the length value: "))
+
+if choice == 1:
+    print("Length in meters =", length / 100)
+elif choice == 2:
+    print("Length in centimeters =", length * 100)
+elif choice == 3:
+    print("Length in kilometers =", length / 1000)
+elif choice == 4:
+    print("Length in meters =", length * 1000)
+else:
+    print("Invalid choice!")</code></pre>
+          </div>
+        </div>
+      `
           }
         ]
       }

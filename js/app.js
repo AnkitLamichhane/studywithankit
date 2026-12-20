@@ -303,7 +303,10 @@ function renderNotesReader(noteId, targetTopicIdx = null) {
   const readTime = calculateReadTime(chapter);
   const topics = chapter.topics || [];
   const hasEmbeddedPdf = Boolean(chapter.pdfDocument && chapter.pdfDocument.src);
-  const topicSlugs = topics.map((t, idx) => `topic-${idx + 1}-${slugify(t.title)}`);
+  const hasEmbeddedPptx = Boolean(chapter.pptxDocument && chapter.pptxDocument.src);
+  const topicSlugs = hasEmbeddedPptx
+    ? ['pptx-learning-material', ...topics.map((t, idx) => `topic-${idx + 1}-${slugify(t.title)}`)]
+    : topics.map((t, idx) => `topic-${idx + 1}-${slugify(t.title)}`);
 
   cleanupEmbeddedPdfViewer();
   pdfReaderState.hasEmbeddedPdf = hasEmbeddedPdf;
@@ -313,6 +316,9 @@ function renderNotesReader(noteId, targetTopicIdx = null) {
     pdfReaderState.fitWidth = true;
     pdfReaderState.totalPages = 1;
     pdfReaderState.currentPage = 1;
+  } else if (hasEmbeddedPptx) {
+    pdfReaderState.totalPages = Math.max(1, topicSlugs.length);
+    pdfReaderState.currentPage = (targetTopicIdx !== null && targetTopicIdx >= 0 && targetTopicIdx < topics.length) ? targetTopicIdx + 2 : 1;
   } else {
     pdfReaderState.totalPages = Math.max(1, topics.length);
     pdfReaderState.currentPage = (targetTopicIdx !== null && targetTopicIdx >= 0 && targetTopicIdx < topics.length) ? targetTopicIdx + 1 : 1;
@@ -328,6 +334,16 @@ function renderNotesReader(noteId, targetTopicIdx = null) {
     const isActiveCh = ch.id === chapter.id;
     const chTopics = ch.topics || [];
     let sectionsHtml = '';
+    if (isActiveCh && hasEmbeddedPptx) {
+      const isPptxActive = pdfReaderState.currentPage === 1;
+      sectionsHtml += `
+        <li>
+          <a href="#pptx-learning-material" class="pdf-sec-link${isPptxActive ? ' active-section' : ''}" data-page-num="1" onclick="pdfGoToSection(event, 1)">
+            Presentation Slides
+          </a>
+        </li>
+      `;
+    }
     chTopics.forEach((tp, idx) => {
       const slug = `topic-${idx + 1}-${slugify(tp.title)}`;
       if (isActiveCh) {
@@ -340,10 +356,11 @@ function renderNotesReader(noteId, targetTopicIdx = null) {
             </li>
           `;
         } else {
-          const isFirstActive = idx === (pdfReaderState.currentPage - 1);
+          const pageIdx = hasEmbeddedPptx ? idx + 2 : idx + 1;
+          const isFirstActive = pageIdx === pdfReaderState.currentPage;
           sectionsHtml += `
             <li>
-              <a href="#${slug}" class="pdf-sec-link${isFirstActive ? ' active-section' : ''}" data-page-num="${idx + 1}" onclick="pdfGoToSection(event, ${idx + 1})">
+              <a href="#${slug}" class="pdf-sec-link${isFirstActive ? ' active-section' : ''}" data-page-num="${pageIdx}" onclick="pdfGoToSection(event, ${pageIdx})">
                 ${tp.title}
               </a>
             </li>
@@ -470,16 +487,48 @@ function renderNotesReader(noteId, targetTopicIdx = null) {
           <span>Updated: ${formatDate(chapter.updated)}</span>
         </div>
       </div>
-      <h1 class="pdf-doc-title">${escapeHtml((chapter.pdfDocument && chapter.pdfDocument.heading) ? chapter.pdfDocument.heading : chapter.title)}</h1>
+      <h1 class="pdf-doc-title">${escapeHtml((chapter.pdfDocument && chapter.pdfDocument.heading) ? chapter.pdfDocument.heading : (chapter.pptxDocument && chapter.pptxDocument.heading) ? chapter.pptxDocument.heading : chapter.title)}</h1>
       ${chapter.author ? `<p class="pdf-doc-author">${chapter.author}</p>` : ''}
     </header>
   `;
 
-  // Build Table of Contents & Preserved Chapter Content (or Embedded PDF Viewer)
+  // Build Table of Contents & Preserved Chapter Content (or Embedded PDF / PPTX Viewer)
   let tocHtml = '';
   let topicsHtml = '';
 
-  if (hasEmbeddedPdf) {
+  if (hasEmbeddedPptx) {
+    const pptxSectionHeading = chapter.pptxDocument.sectionTitle || 'Embedded Presentation – Complete Learning Materials';
+    topicsHtml = `<section id="pptx-learning-material" class="topic-section" data-page-num="1"><h2>${escapeHtml(pptxSectionHeading)}</h2>${buildEmbeddedPptxViewerHtml(chapter.pptxDocument)}</section>`;
+
+    tocHtml = `
+      <nav class="toc-box" aria-label="Table of Contents">
+        <h2 class="toc-title">Table of Contents</h2>
+        <ul class="toc-list">
+          <li class="toc-item">
+            <a href="#pptx-learning-material" onclick="pdfGoToSection(event, 1)"><strong>01.</strong> ${escapeHtml(pptxSectionHeading)}</a>
+          </li>
+    `;
+
+    topics.forEach((topic, idx) => {
+      const topicSlug = topicSlugs[idx + 1];
+      const numStr = (idx + 2).toString().padStart(2, '0');
+
+      tocHtml += `
+        <li class="toc-item">
+          <a href="#${topicSlug}" onclick="pdfGoToSection(event, ${idx + 2})"><strong>${numStr}.</strong> ${topic.title}</a>
+        </li>
+      `;
+
+      topicsHtml += `
+        <section id="${topicSlug}" class="topic-section" data-page-num="${idx + 2}">
+          <h2>${topic.title}</h2>
+          <div>${topic.content}</div>
+        </section>
+      `;
+    });
+
+    tocHtml += `</ul></nav>`;
+  } else if (hasEmbeddedPdf) {
     const pdfSectionHeading = chapter.pdfDocument.sectionTitle || 'Embedded PDF – Complete Learning Materials';
     const pdfBlockHtml = chapter.pdfDocument.sectionTitle
       ? `<section id="pdf-learning-material" class="topic-section"><h2>${escapeHtml(pdfSectionHeading)}</h2>${buildEmbeddedPdfViewerHtml(chapter.pdfDocument)}</section>`
@@ -588,7 +637,15 @@ function renderNotesReader(noteId, targetTopicIdx = null) {
     </div>
   `;
 
-  if (hasEmbeddedPdf) {
+  if (hasEmbeddedPptx) {
+    initEmbeddedPptxViewer(chapter.pptxDocument);
+    enhanceCodeBlocks(readerArea);
+    enhanceEducationalLayouts(readerArea);
+    initPdfScrollSync();
+    if (targetTopicIdx !== null && targetTopicIdx >= 0 && targetTopicIdx < topics.length) {
+      setTimeout(() => pdfGoToPage(targetTopicIdx + 2, false), 60);
+    }
+  } else if (hasEmbeddedPdf) {
     initEmbeddedPdfViewer(chapter.pdfDocument);
     if (topics.length > 0) {
       enhanceCodeBlocks(readerArea);
@@ -1314,6 +1371,192 @@ function embeddedPdfFitWidth() {
 }
 
 /* --------------------------------------------------------------------------
+   5c. Embedded PowerPoint Presentation Viewer (Microsoft Office Online Viewer)
+   -------------------------------------------------------------------------- */
+function resolvePublicPresentationUrl(relativeSrc, publicBaseUrl) {
+  const encoded = encodeURI(relativeSrc);
+  const isHttpsPublic =
+    window.location.protocol === 'https:' &&
+    window.location.hostname &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1';
+  const base = isHttpsPublic
+    ? window.location.href
+    : (publicBaseUrl || 'https://csnotes.ankitlamichhane.com.np/');
+
+  try {
+    return new URL(encoded, base).href;
+  } catch (e) {
+    return encoded;
+  }
+}
+
+function buildEmbeddedPptxViewerHtml(pptxDoc) {
+  const encodedSrc = encodeURI(pptxDoc.src);
+  const downloadName = escapeHtml(pptxDoc.downloadName || pptxDoc.src.split('/').pop() || 'presentation.pptx');
+  const publicUrl = resolvePublicPresentationUrl(pptxDoc.src, pptxDoc.publicBaseUrl);
+  const officeEmbedUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(publicUrl)}`;
+  const officeViewUrl = `https://view.officeapps.live.com/op/view.aspx?src=${encodeURIComponent(publicUrl)}`;
+
+  return `
+    <div class="embedded-pptx-viewer" id="embedded-pptx-viewer" aria-label="PowerPoint Presentation Viewer">
+      <div class="embedded-pptx-topbar">
+        <div class="embedded-pptx-meta">
+          <span class="embedded-pptx-badge">PPTX Slides</span>
+          <span class="embedded-pptx-subtitle">Use the slide controls below the deck to navigate slides or go full screen.</span>
+        </div>
+        <div class="embedded-pptx-top-actions">
+          <button type="button" class="embedded-pdf-btn" onclick="toggleEmbeddedPptxFullscreen()" title="Fullscreen Presentation">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            <span>Fullscreen</span>
+          </button>
+          <button type="button" class="embedded-pdf-btn" onclick="toggleEmbeddedPptxFallback()" title="Having trouble viewing the slides?">
+            <span>Viewer Help</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="embedded-pptx-stage" class="embedded-pptx-stage">
+        <div id="embedded-pptx-loading" class="embedded-pptx-loading">Loading presentation viewer...</div>
+        <iframe
+          id="embedded-pptx-iframe"
+          class="embedded-pptx-iframe"
+          src="about:blank"
+          title="${escapeHtml(pptxDoc.heading || 'PowerPoint Presentation')}"
+          allowfullscreen
+          webkitallowfullscreen
+          mozallowfullscreen
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <div id="embedded-pptx-fallback" class="embedded-pptx-fallback" style="display: none;" role="alert">
+        <p id="embedded-pptx-fallback-title"><strong>Online presentation viewer is currently unavailable.</strong></p>
+        <p id="embedded-pptx-fallback-desc">Microsoft Office Online Viewer requires an active internet connection and the presentation file to be publicly accessible via HTTPS. Use <strong>Download Presentation</strong> or <strong>Open Presentation</strong> below.</p>
+      </div>
+
+      <div class="embedded-pptx-actions">
+        <a href="${encodedSrc}" download="${downloadName}" class="embedded-pdf-btn embedded-pdf-download-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download Presentation</span>
+        </a>
+        <a id="embedded-pptx-open-link" href="${escapeHtml(officeViewUrl)}" target="_blank" rel="noopener noreferrer" class="embedded-pdf-btn embedded-pdf-link-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Open Presentation in New Tab</span>
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function showEmbeddedPptxFallback(reasonText, relativeSrc) {
+  const stage = document.getElementById('embedded-pptx-stage');
+  const loading = document.getElementById('embedded-pptx-loading');
+  const fallback = document.getElementById('embedded-pptx-fallback');
+  const desc = document.getElementById('embedded-pptx-fallback-desc');
+  const openLink = document.getElementById('embedded-pptx-open-link');
+  const fullscreenBtn = document.querySelector('#embedded-pptx-viewer .embedded-pptx-top-actions button');
+
+  if (loading) loading.style.display = 'none';
+  if (stage) stage.style.display = 'none';
+  if (fullscreenBtn) fullscreenBtn.style.display = 'none';
+  if (desc && reasonText) desc.textContent = reasonText;
+  if (fallback) fallback.style.display = 'block';
+  if (openLink && relativeSrc) {
+    openLink.setAttribute('href', relativeSrc);
+    const label = openLink.querySelector('span');
+    if (label) label.textContent = 'Open Presentation File';
+  }
+}
+
+function initEmbeddedPptxViewer(pptxDoc) {
+  const iframe = document.getElementById('embedded-pptx-iframe');
+  const loading = document.getElementById('embedded-pptx-loading');
+  const fallback = document.getElementById('embedded-pptx-fallback');
+  if (!iframe || !fallback || !pptxDoc || !pptxDoc.src) return;
+
+  const encodedSrc = encodeURI(pptxDoc.src);
+  const publicUrl = resolvePublicPresentationUrl(pptxDoc.src, pptxDoc.publicBaseUrl);
+  const officeEmbedUrl = `https://view.officeapps.live.com/op/embed.aspx?src=${encodeURIComponent(publicUrl)}`;
+
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    showEmbeddedPptxFallback(
+      'You appear to be offline. Online slide embedding requires an internet connection, so you can download or open the local presentation file below.',
+      encodedSrc
+    );
+    return;
+  }
+
+  let settled = false;
+  const loadViewerOnce = () => {
+    if (settled) return;
+    settled = true;
+    iframe.addEventListener('load', () => {
+      if (loading) loading.style.display = 'none';
+    }, { once: true });
+    iframe.addEventListener('error', () => {
+      showEmbeddedPptxFallback(
+        'Microsoft Office Online Viewer could not load the presentation. Use Download Presentation or Open Presentation below.',
+        encodedSrc
+      );
+    }, { once: true });
+    iframe.src = officeEmbedUrl;
+  };
+
+  if (typeof fetch !== 'function') {
+    loadViewerOnce();
+    return;
+  }
+
+  fetch(publicUrl, { method: 'HEAD' })
+    .then((res) => {
+      const contentType = (res.headers && res.headers.get('content-type')) || '';
+      const isHtmlError = contentType.toLowerCase().includes('text/html');
+      if (res.ok && !isHtmlError) {
+        loadViewerOnce();
+      } else {
+        showEmbeddedPptxFallback(
+          'Online slide preview is unavailable because the PowerPoint file is not yet publicly accessible at the deployed HTTPS URL (server returned status ' + res.status + '). Deploy/push the updated assets to your live domain, or use Download Presentation / Open Presentation below.',
+          encodedSrc
+        );
+      }
+    })
+    .catch(() => {
+      const isHttpsLive =
+        window.location.protocol === 'https:' &&
+        window.location.hostname &&
+        window.location.hostname !== 'localhost' &&
+        window.location.hostname !== '127.0.0.1';
+      if (isHttpsLive) {
+        loadViewerOnce();
+      } else {
+        showEmbeddedPptxFallback(
+          'Online slide embedding could not verify public HTTPS access from this environment. Use Download Presentation or Open Presentation below.',
+          encodedSrc
+        );
+      }
+    });
+}
+
+function toggleEmbeddedPptxFallback() {
+  const fallback = document.getElementById('embedded-pptx-fallback');
+  if (!fallback) return;
+  fallback.style.display = (fallback.style.display === 'none' || !fallback.style.display) ? 'block' : 'none';
+}
+
+function toggleEmbeddedPptxFullscreen() {
+  const stage = document.getElementById('embedded-pptx-stage');
+  if (!stage) return;
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  } else if (stage.requestFullscreen) {
+    stage.requestFullscreen().catch(() => togglePdfFullscreen());
+  } else {
+    togglePdfFullscreen();
+  }
+}
+
+/* --------------------------------------------------------------------------
    Educational Presentation Enhancer
    Converts fragmented card grids into connected, easy-to-scan academic tables
    Preserves 100% of underlying educational content, text, and markup
@@ -1495,7 +1738,7 @@ function calculateReadTime(chapter) {
     });
   }
   const words = text.split(/\s+/).length;
-  const minutes = Math.ceil(words / 200) + (chapter.pdfDocument ? 15 : 0);
+  const minutes = Math.ceil(words / 200) + (chapter.pdfDocument ? 15 : 0) + (chapter.pptxDocument ? 15 : 0);
   return Math.max(3, minutes);
 }
 

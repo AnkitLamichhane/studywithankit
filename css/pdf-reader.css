@@ -1505,6 +1505,157 @@ body.is-reader-fullscreen .embedded-pdf-viewport {
 }
 
 /* --------------------------------------------------------------------------
+   8c. Embedded PowerPoint Presentation Viewer (Class 8 Chapter 17)
+   -------------------------------------------------------------------------- */
+.embedded-pptx-viewer {
+  border: 1px solid var(--pdf-border);
+  border-radius: 10px;
+  background: var(--pdf-workspace);
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+  margin-bottom: 1.5rem;
+}
+
+.embedded-pptx-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--pdf-toolbar);
+  border-bottom: 1px solid var(--pdf-border);
+}
+
+.embedded-pptx-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.embedded-pptx-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #B45309;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+}
+
+[data-theme="dark"] .embedded-pptx-badge {
+  color: #FBBF24;
+}
+
+.embedded-pptx-subtitle {
+  font-size: 0.82rem;
+  color: var(--pdf-muted);
+  font-weight: 500;
+}
+
+.embedded-pptx-top-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.embedded-pptx-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+  background: #0f172a;
+}
+
+.embedded-pptx-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 600;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.embedded-pptx-stage:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  min-height: 100vh;
+}
+
+.embedded-pptx-iframe {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.embedded-pptx-fallback {
+  padding: 0.95rem 1.1rem;
+  background: rgba(245, 158, 11, 0.1);
+  border-top: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--pdf-body);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.embedded-pptx-fallback p {
+  margin-bottom: 0.35rem !important;
+  font-size: 0.88rem !important;
+}
+
+.embedded-pptx-fallback p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.embedded-pptx-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.85rem 0.95rem;
+  background: var(--pdf-toolbar);
+  border-top: 1px solid var(--pdf-border);
+}
+
+@media (max-width: 768px) {
+  .embedded-pptx-topbar {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .embedded-pptx-subtitle {
+    display: none;
+  }
+
+  .embedded-pptx-stage {
+    aspect-ratio: 16 / 10;
+    min-height: 260px;
+  }
+
+  .embedded-pptx-actions {
+    padding: 0.7rem 0.65rem;
+  }
+
+  .embedded-pptx-actions .embedded-pdf-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
    9. Print / Save as PDF Support
    -------------------------------------------------------------------------- */
 @media print {
