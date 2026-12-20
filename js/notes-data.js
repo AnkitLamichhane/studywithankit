@@ -1823,7 +1823,16 @@ const notesData = {
         <div class="qa-card">
           <div class="qa-card-q">a. # program to display odd or even.</div>
           <div class="qa-card-a">
+            <p><strong>Given Program (with errors):</strong></p>
+            <pre><code># program to display odd or even.
+N=10
+R= N/2
+if (R=1):
+print ("N is even")
+elif
+print ("%d is odd." %N)</code></pre>
             <p><strong>Errors found:</strong> <code>N/2</code> gives quotient instead of remainder <code>N % 2</code>; <code>if (R=1):</code> uses <code>=</code> instead of <code>==</code> and even numbers have remainder <code>0</code>; missing indentation under <code>if</code> and <code>else</code>; <code>elif</code> has no condition and should be <code>else:</code>.</p>
+            <p><strong>Corrected Program:</strong></p>
             <pre><code># program to display odd or even.
 N = 10
 R = N % 2
@@ -1837,7 +1846,19 @@ else:
         <div class="qa-card">
           <div class="qa-card-q">b. # greatest among any three numbers</div>
           <div class="qa-card-a">
+            <p><strong>Given Program (with errors):</strong></p>
+            <pre><code># greatest among any three numbers
+A = int (input ( "Enter first numbers ")
+B = int (input ( "Enter second numbers ")
+C = int (input ( "Enter third numbers ")
+if A &gt; B &gt;C :
+    print ( "A is the greatest number.")
+else B&gt;C&gt;A :
+    print ( "{} is the greatest number." .format (B))
+elif C&gt;A&gt;B :
+    print ("%f is the greatest number. %C)</code></pre>
             <p><strong>Errors found:</strong> Missing closing parenthesis <code>)</code> in all three <code>int(input(...))</code> lines; wrong comparison chain <code>A &gt; B &gt; C</code> instead of <code>A &gt; B and A &gt; C</code>; <code>else B&gt;C&gt;A :</code> should be <code>elif B &gt; A and B &gt; C:</code>; final <code>elif</code> should be <code>else:</code>; missing closing quote <code>"</code> and <code>%</code> in the last <code>print</code> (and <code>%d</code> should be used for integer <code>C</code>).</p>
+            <p><strong>Corrected Program:</strong></p>
             <pre><code># greatest among any three numbers
 A = int(input("Enter first number: "))
 B = int(input("Enter second number: "))
@@ -1854,7 +1875,12 @@ else:
         <div class="qa-card">
           <div class="qa-card-q">c. # displays numbers from 20 to 1.</div>
           <div class="qa-card-a">
+            <p><strong>Given Program (with errors):</strong></p>
+            <pre><code># displays numbers from 20 to 1.
+for P in range (20, 1, 1):
+print (P)</code></pre>
             <p><strong>Errors found:</strong> <code>range(20, 1, 1)</code> tries to step forward by <code>+1</code> from 20 to 1, so it prints nothing; to count down to 1, use <code>range(20, 0, -1)</code> and indent <code>print(P)</code>.</p>
+            <p><strong>Corrected Program:</strong></p>
             <pre><code># displays numbers from 20 to 1.
 for P in range(20, 0, -1):
     print(P)</code></pre>
@@ -1864,7 +1890,12 @@ for P in range(20, 0, -1):
         <div class="qa-card">
           <div class="qa-card-q">d. # Program to display square of numbers from 1 to 8.</div>
           <div class="qa-card-a">
+            <p><strong>Given Program (with errors):</strong></p>
+            <pre><code># Program to display square of numbers from 1 to 8.
+for P in range (One, Eight, One):
+print (P, P)</code></pre>
             <p><strong>Errors found:</strong> Words <code>One, Eight, One</code> are not valid numbers (and stopping at 8 would stop at 7, so use <code>range(1, 9, 1)</code>); <code>print(P, P)</code> prints <code>P</code> twice instead of its square <code>P * P</code>; <code>print</code> must be indented.</p>
+            <p><strong>Corrected Program:</strong></p>
             <pre><code># Program to display square of numbers from 1 to 8.
 for P in range(1, 9, 1):
     print(P, P * P)</code></pre>
