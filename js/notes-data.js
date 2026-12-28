@@ -623,14 +623,14 @@ const notesData = {
         "title": "Presentation software",
         "subject": "Computer Science",
         "className": "Class 7",
-        "updated": "2026-09-16",
+        "updated": "2026-12-28",
         "summary": "Slide design, animations, and presentation delivery.",
-        "topics": [
-          {
-            "title": "1. Introduction",
-            "content": "<p>Notes for Class 7 Chapter 8 will be added soon.</p>"
-          }
-        ]
+        "pdfDocument": {
+          "heading": "Chapter 8 – Microsoft PowerPoint",
+          "src": "assets/images/class 7 ch 8 powerpoint/Class7_Ch8_PowerPoint.pdf",
+          "downloadName": "Class7_Ch8_PowerPoint.pdf"
+        },
+        "topics": []
       },
       {
         "id": "class7-cs-ch9",
